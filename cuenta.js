@@ -122,6 +122,20 @@
         return `<div class="box cuenta-card${cls}"><h2>👑 VIP</h2>${body}</div>`;
     }
 
+    // Banner at the top when a paid-up VIP has fewer than 5 days left.
+    function avisoVence(vip, sinDatos) {
+        if (sinDatos.includes('vip') || !vip || vip.estado === 'staff' || vip.estado === 'expirado') return '';
+        const dias = Number(vip.diasRestantes);
+        if (!Number.isFinite(dias) || dias < 0 || dias >= 5) return '';
+        const cuando = dias === 0 ? 'hoy' : dias === 1 ? 'mañana' : `en ${dias} días`;
+        return `
+            <div class="box cuenta-vence">
+                ⏳ <strong>Tu VIP caduca ${cuando}</strong> (${esc(vip.expira)}).
+                Habla con el staff en Discord para renovarlo y no perder el acceso.
+            </div>
+        `;
+    }
+
     // Server passwords for the maps of the plan, while the VIP is active.
     // undefined: expired (nothing to show); null: couldn't be read right now.
     function contrasenasVip(vip) {
@@ -178,6 +192,8 @@
                 <p class="cuenta-muted">Vinculado el ${formatDate(ark.vinculadoEn)}${ark.mapaVinculo ? ` en ${esc(ark.mapaVinculo)}` : ''}</p>
                 ${logoutButton()}
             </div>
+
+            ${avisoVence(data.vip, sinDatos)}
 
             <div class="cuenta-grid">
                 ${vipCard(data.vip, sinDatos)}

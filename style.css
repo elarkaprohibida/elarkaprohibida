@@ -1087,8 +1087,20 @@ a{
 /* MI CUENTA */
 .cuenta-login,
 .cuenta-header,
+.cuenta-vence,
 .cuenta-eos {
     max-width: 700px;
+}
+
+.cuenta-vence {
+    border-color: #ffd166;
+    background: rgba(255, 209, 102, 0.12);
+    color: #ffd166;
+    text-align: center;
+}
+
+.cuenta-vence strong {
+    color: #fff;
 }
 
 .cuenta-aviso {
@@ -1246,6 +1258,7 @@ button.btn {
 
     .cuenta-login,
     .cuenta-header,
+    .cuenta-vence,
     .cuenta-eos {
         width: 90%;
         box-sizing: border-box;
@@ -1314,6 +1327,7 @@ button.btn {
     .cuenta-grid,
     .cuenta-login,
     .cuenta-header,
+    .cuenta-vence,
     .cuenta-eos {
         width: 100%;
         min-width: 0;
