@@ -16,6 +16,10 @@
     const detailTag = document.getElementById('detailTag');
     const guideInfo = document.getElementById('guideInfo');
 
+    const dragonSection = document.getElementById('dragontopia');
+    const dragonGrid = document.getElementById('dragonGrid');
+    const othersTitle = document.getElementById('othersTitle');
+
     let dinos = [];
 
     function methodLabel(m) {
@@ -41,14 +45,33 @@
         });
     }
 
+    function renderCard(d, target) {
+        const card = document.createElement('div');
+        card.className = 'box dino-card';
+        card.innerHTML = `
+            <span class="shop-tag">${methodLabel(d.method)}</span>
+            <img src="${d.image || PLACEHOLDER}" alt="${d.name}" loading="lazy">
+            <h3>${d.name}</h3>
+            <button type="button" class="btn">Cómo tamear</button>
+        `;
+        const img = card.querySelector('img');
+        img.addEventListener('error', () => { img.src = PLACEHOLDER; }, { once: true });
+        card.addEventListener('click', () => openDetail(d));
+        target.appendChild(card);
+    }
+
     function renderGrid() {
         const term = (searchInput.value || '').toLowerCase().trim();
         const filter = filterSelect.value;
         grid.innerHTML = '';
+        dragonGrid.innerHTML = '';
 
         const results = dinos.filter(d =>
-            d.name.toLowerCase().includes(term) && (!filter || d.method === filter)
+            (d.name.toLowerCase().includes(term) || (d.map || '').toLowerCase().includes(term)) &&
+            (!filter || d.method === filter)
         );
+        const dragons = results.filter(d => d.map === 'Dragontopia');
+        dragonSection.hidden = !dragons.length;
 
         if (!results.length) {
             const empty = document.createElement('p');
@@ -58,20 +81,8 @@
             return;
         }
 
-        results.forEach(d => {
-            const card = document.createElement('div');
-            card.className = 'box dino-card';
-            card.innerHTML = `
-                <span class="shop-tag">${methodLabel(d.method)}</span>
-                <img src="${d.image || PLACEHOLDER}" alt="${d.name}" loading="lazy">
-                <h3>${d.name}</h3>
-                <button type="button" class="btn">Cómo tamear</button>
-            `;
-            const img = card.querySelector('img');
-            img.addEventListener('error', () => { img.src = PLACEHOLDER; }, { once: true });
-            card.addEventListener('click', () => openDetail(d));
-            grid.appendChild(card);
-        });
+        results.forEach(d => renderCard(d, d.map === 'Dragontopia' ? dragonGrid : grid));
+        othersTitle.hidden = !dragons.length || dragons.length === results.length;
     }
 
     function infoRow(icon, label, value) {
@@ -119,7 +130,9 @@
         .then(cfg => {
             dinos = cfg.dinos || [];
             renderTips(cfg.sections);
+            document.getElementById('dragonTips').innerHTML = (cfg.dragontopia || []).map(t => `<p>${t}</p>`).join('');
             buildFilterOptions();
             renderGrid();
+            if (location.hash === '#dragontopia' && !dragonSection.hidden) dragonSection.scrollIntoView();
         });
 })();

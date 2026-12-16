@@ -145,6 +145,7 @@ collections:
             fields:
               - {label: "Título", name: "title", widget: "string"}
               - {label: "Consejos", name: "items", widget: "list"}
+          - {label: "Consejos de Dragontopia", name: "dragontopia", widget: "list", required: false}
           - label: "Dinos"
             name: "dinos"
             widget: "list"
@@ -161,6 +162,7 @@ collections:
               - {label: "Dónde encontrarlo", name: "location", widget: "text", required: false}
               - {label: "Consejos", name: "tips", widget: "text", required: false}
               - {label: "Enlace a Dododex", name: "dododex", widget: "string", required: false}
+              - {label: "Sección (Dragontopia o vacío)", name: "map", widget: "string", required: false}
 
   - name: "jefes"
     label: "Jefes"

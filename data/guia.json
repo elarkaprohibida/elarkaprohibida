@@ -21,6 +21,126 @@
     ],
     "dinos": [
         {
+            "name": "Umbra",
+            "image": "images/dinos/umbra.png",
+            "method": "Pasivo",
+            "food": "Pienso extraordinario o cordero cocinado.",
+            "knockout": "No se noquea. 1) Espera a que se pose y engánchate con una <a href=\"engramas.html#drake-claw\">Garra de draco</a>. 2) Copia sus maniobras en el aire (tienes 30 segundos). 3) Haz daño a los Argentavis y Pteranodones que aparecen sin que te den. 4) Vuela rápido sin parar; caer en picado suma más. 5) Dale de comer cuando se calme (20 segundos). Repite el ciclo hasta completar el tameo.",
+            "location": "Solo sale de noche. Es raro: búscalo en Elemental Sanctum y Ashbloom Peaks.",
+            "tips": "Cuanto más nivel, más ciclos hacen falta. Si te golpean en la fase de combate, pierdes progreso. Al amanecer se va si no has empezado.",
+            "map": "Dragontopia"
+        },
+        {
+            "name": "Lumina",
+            "image": "images/dinos/lumina.png",
+            "method": "Especial",
+            "food": "Pienso superior o cordero crudo.",
+            "knockout": "1) Dispárale (mejor con escopeta) hasta dejarla cerca del 20% de vida, con cuidado de no matarla. 2) Chillará y te subirá a su lomo. 3) Repite sus movimientos en orden. 4) Destruye las balizas de luz con su aliento. 5) Cae en picado esquivando los obstáculos. 6) Dale de comer cuando te lo pida y repite.",
+            "location": "Solo sale de día. Zonas de Stormspire Crags y Scarlet Frostlands.",
+            "tips": "Lleva un paracaídas por si te tira. No te acerques a ella por el suelo.",
+            "map": "Dragontopia"
+        },
+        {
+            "name": "Gargantar",
+            "image": "images/dinos/gargantar.png",
+            "method": "Especial",
+            "food": "No come comida normal: le das objetos (armaduras, herramientas o armas) desde dentro y luego los recursos que pida.",
+            "knockout": "1) Llama su atención y deja que te trague. 2) Dentro, suelta armaduras, herramientas o armas que no te importe perder hasta que te escupa y caiga dormido. 3) Móntalo. 4) Recolecta los recursos que pide en pantalla. Repite hasta completar el tameo.",
+            "location": "Ashbloom Peaks (zona volcánica).",
+            "tips": "No lleves tu equipo bueno: el ácido rompe la armadura. Dispararle tranquilizantes desde fuera no sirve.",
+            "map": "Dragontopia"
+        },
+        {
+            "name": "Xeranox",
+            "image": "images/dinos/xeranox.png",
+            "method": "Especial",
+            "food": "Tus propios dinos: se come los que le lleves.",
+            "knockout": "1) Lleva dinos que no te importe perder (Rex, Bronto…). 2) Atrae al Xeranox y deja que los mate y se los coma hasta llenar la barra. 3) Engánchate con una <a href=\"engramas.html#drake-claw\">Garra de draco</a>. 4) Mata y cómete los objetivos marcados, en orden, antes de que se acabe el tiempo.",
+            "location": "Elemental Sanctum.",
+            "tips": "Los dinos grandes llenan más la barra. Si se acaba el tiempo, te tira y hay que volver a empezar. Las presas que se hacen bola (Doedicurus) te hacen perder mucho tiempo.",
+            "map": "Dragontopia"
+        },
+        {
+            "name": "Khoron",
+            "image": "images/dinos/khoron.png",
+            "method": "Especial",
+            "food": "No necesita comida.",
+            "knockout": "Tiene dos cabezas y hay que noquearlas por separado. 1) Cabeza venenosa: tranquilizantes. 2) Cabeza de cuarzo: explosivos (cohetes) o el escudo dracónico. 3) Cuando caiga una, engánchate rápido con una <a href=\"engramas.html#drake-claw\">Garra de draco</a> y haz su prueba: petrificar enemigos y rematarlos, o destruir las cúpulas de piedra. 4) Repite con la otra cabeza.",
+            "location": "Elemental Sanctum y sus islas cercanas.",
+            "tips": "Los tranquilizantes no funcionan con la cabeza de cuarzo. Las islas de esa zona hacen daño: ve preparado.",
+            "map": "Dragontopia"
+        },
+        {
+            "name": "Zuffin",
+            "image": "images/dinos/zuffin.png",
+            "method": "Pasivo",
+            "food": "Cualquier carne. El pienso no funciona.",
+            "knockout": "No se noquea. 1) Suelta carne en el suelo delante de él y apártate un poco. 2) Cuando termine de comer, súbetelo al hombro. 3) Haz sus tres pruebas: volar y planear con él, recoger huevos en el orden de colores que te enseña y lanzarlo contra un objetivo. 4) Dale carne y repite.",
+            "location": "Stormspire Crags.",
+            "tips": "Mantén el salto para subir y agáchate para planear. A más nivel, más colores hay que recordar (hasta 6). Es pequeño y cuesta verlo.",
+            "map": "Dragontopia"
+        },
+        {
+            "name": "Vitryon",
+            "image": "images/dinos/vitryon.png",
+            "method": "Especial",
+            "food": "No necesita comida: usa una ofrenda.",
+            "knockout": "1) Reactiva la torre de vigilancia de Stormspire Crags con 100 cristales alquímicos de electricidad. 2) Fabrica allí la ofrenda; la torre te dice qué materiales y tareas pide. 3) Noquéalo con dardos tranquilizantes. 4) Con la ofrenda en la barra, interactúa con él. 5) Haz las pruebas en 3 minutos: cargar cristales en un enemigo, dispararlos y matar con el campo eléctrico.",
+            "location": "Stormspire Crags (islas eléctricas).",
+            "tips": "La ofrenda limita el nivel: Gamma hasta 50, Beta de 50 a 99 y Alfa cualquiera. Hazlo donde haya muchos dinos, porque las pruebas piden matar.",
+            "map": "Dragontopia"
+        },
+        {
+            "name": "Silvanor",
+            "image": "images/dinos/silvanor.png",
+            "method": "Especial",
+            "food": "No necesita comida: usa una ofrenda.",
+            "knockout": "1) Reactiva la torre de vigilancia de Elder Tree Wilds con 100 cristales alquímicos de hierba. 2) Fabrica allí la ofrenda; la torre te dice qué materiales y tareas pide. 3) Noquéalo con tranquilizantes. 4) Usa la ofrenda con él. 5) Enraíza a las criaturas cercanas con su aliento y haz estallar las raíces hasta llegar al 100% antes de que acabe el tiempo.",
+            "location": "Elder Tree Wilds (zona del gran árbol).",
+            "tips": "Una trampa evita que esquive tus disparos. Junta varias criaturas para avanzar más rápido.",
+            "map": "Dragontopia"
+        },
+        {
+            "name": "Nanuqo",
+            "image": "images/dinos/nanuqo.png",
+            "method": "Especial",
+            "food": "No necesita comida: usa una ofrenda.",
+            "knockout": "1) Reactiva la torre de vigilancia de Scarlet Frostlands con 100 cristales alquímicos de glaciar. 2) Fabrica allí la ofrenda; la torre te dice qué materiales y tareas pide. 3) Noquéalo con dardos tranquilizantes. 4) Usa la ofrenda con él. 5) Congela criaturas con su aliento y muérdelas para romper el hielo hasta terminar.",
+            "location": "Scarlet Frostlands (zona nevada).",
+            "tips": "Un escáner genético ayuda a encontrarlo. Los del ejército de piedra no se pueden tamear.",
+            "map": "Dragontopia"
+        },
+        {
+            "name": "Pyraxus",
+            "image": "images/dinos/pyraxus.png",
+            "method": "Especial",
+            "food": "No necesita comida: usa una ofrenda.",
+            "knockout": "1) Reactiva la torre de vigilancia de Ashbloom Peaks con 100 cristales alquímicos de volcán. 2) Fabrica allí la ofrenda; la torre te dice qué materiales y tareas pide. 3) Noquéalo con dardos tranquilizantes. 4) Usa la ofrenda con él. 5) Quema criaturas: un clic lanza una bola de fuego y mantener pulsado echa fuego.",
+            "location": "Ashbloom Peaks (zona volcánica).",
+            "tips": "Busca un sitio con muchas criaturas antes de usar la ofrenda: la prueba tiene límite de tiempo.",
+            "map": "Dragontopia"
+        },
+        {
+            "name": "Qilin",
+            "image": "images/dinos/qilin.png",
+            "method": "Pasivo",
+            "food": "Verduras: zanahoria, patata, maíz o limón.",
+            "knockout": "No se noquea. 1) Acércate con la verdura en la barra y elige montar. 2) Vuela por los anillos de viento. 3) Baja a un terreno amplio y mantén el indicador dentro de la zona marcada. 4) Dale la verdura cuando te lo pida y repite.",
+            "location": "Elder Tree Wilds.",
+            "tips": "Lleva 5 o más verduras: los de nivel alto piden más rondas. Aterriza lejos de los bordes.",
+            "map": "Dragontopia"
+        },
+        {
+            "name": "Drathorak",
+            "image": "images/dinos/drathorak.png",
+            "method": "Especial",
+            "food": "No se alimenta: es el jefe final de Dragontopia.",
+            "knockout": "No aparece salvaje. Derrótalo en su arena para tener opción a una versión tameada: 25% en Gamma, 50% en Beta y 75% en Alfa.",
+            "location": "Terminal de Drathorak, en el centro de Elemental Sanctum.",
+            "tips": "Nivel mínimo del jugador: 55 (Gamma), 70 (Beta) y 95 (Alfa). Necesitas escamas de otros dragones como tributo y solo entran voladores, así que prepara antes un ejército de dragones.",
+            "map": "Dragontopia"
+        },
+        {
             "name": "Carcharodontosaurio",
             "image": "images/dinos/carcharodontosaurio.png",
             "method": "Especial",
@@ -1010,5 +1130,11 @@
             "tips": "Montado en un Basilosaurus no te afectan sus descargas.",
             "dododex": "https://www.dododex.com/taming/electrophorus"
         }
+    ],
+    "dragontopia": [
+        "🗼 Vitryon, Silvanor, Nanuqo y Pyraxus necesitan una ofrenda que se fabrica en la torre de vigilancia de su zona.",
+        "🪝 Para Umbra, Xeranox y Khoron necesitas una <a href=\"engramas.html#drake-claw\">Garra de draco</a>.",
+        "🥚 Los que están en los nidos no se dejan tamear hasta que hayas tameado uno que esté suelto fuera.",
+        "🆕 El mapa salió el 10 de diciembre de 2026: algún paso puede cambiar con los parches. Si ves algo distinto, avísanos en Discord."
     ]
 }
