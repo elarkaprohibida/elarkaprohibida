@@ -1619,3 +1619,51 @@ button.btn {
     margin: 36px 0 0;
     text-shadow: 0 0 10px rgba(0, 255, 153, 0.4);
 }
+
+/* MI CUENTA: ARKOINS */
+.cuenta-arkoins {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 24px;
+    max-width: 700px;
+    text-align: left;
+    border-color: rgba(255, 209, 102, 0.5);
+}
+
+.cuenta-arkoins-saldo {
+    flex: 1 1 200px;
+}
+
+.cuenta-arkoins h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.cuenta-arkoins-saldo p {
+    margin: 4px 0 0;
+    font-size: 34px;
+    font-weight: bold;
+    color: #ffd166;
+    font-variant-numeric: tabular-nums;
+}
+
+.cuenta-arkoins dl {
+    flex: 1 1 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cuenta-arkoins dt {
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+.cuenta-arkoins dd {
+    margin: 4px 0 0;
+    font-weight: bold;
+}

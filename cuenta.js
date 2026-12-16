@@ -48,7 +48,7 @@
         root.innerHTML = `
             <div class="box cuenta-login">
                 <h2>🔐 Entra con tu cuenta de Discord</h2>
-                <p>Consulta tu cuenta de ARK vinculada, tu VIP, tu tribu y tu nevera.</p>
+                <p>Consulta tu cuenta de ARK vinculada, tus Arkoins, tu VIP, tu tribu y tu nevera.</p>
                 ${msg ? `<p class="cuenta-aviso">${esc(msg)}</p>` : ''}
                 <a class="btn discord-btn" href="${API}/cuenta/login">Entrar con Discord</a>
             </div>
@@ -75,6 +75,33 @@
         return '<button class="cuenta-link-btn" data-action="logout">Cerrar sesión</button>';
     }
 
+    const numero = n => Number(n || 0).toLocaleString('es-ES', { useGrouping: 'always' });
+
+    function tiempo(ms) {
+        const min = Math.ceil(ms / 60000);
+        if (min < 60) return `${min} min`;
+        return `${Math.floor(min / 60)} h${min % 60 ? ` ${min % 60} min` : ''}`;
+    }
+
+    // Arkoins Prohibidas (!work, casino, bingo...). Van por la cuenta de Discord.
+    function arkoinsCard(a) {
+        if (!a) return '';
+        return `
+            <div class="box cuenta-arkoins">
+                <img src="images/arkoin.png" alt="" width="72" height="72">
+                <div class="cuenta-arkoins-saldo">
+                    <h2>Arkoins Prohibidas</h2>
+                    <p>${numero(a.saldo)}</p>
+                </div>
+                <dl>
+                    <div><dt>Puesto en el top</dt><dd>${a.puesto ? `#${numero(a.puesto)}` : '—'}</dd></div>
+                    <div><dt>Trabajos hechos</dt><dd>${numero(a.trabajos)}</dd></div>
+                    <div><dt>Próximo <code>!work</code></dt><dd>${a.esperaMs > 0 ? `en ${tiempo(a.esperaMs)}` : '¡Ya puedes!'}</dd></div>
+                </dl>
+            </div>
+        `;
+    }
+
     function renderNoVinculado(data) {
         root.innerHTML = `
             <div class="box cuenta-header">
@@ -85,6 +112,8 @@
                 <button class="btn" data-action="reload">Volver a comprobar</button>
                 <div>${logoutButton()}</div>
             </div>
+
+            ${arkoinsCard(data.arkoins)}
         `;
     }
 
@@ -194,6 +223,8 @@
             </div>
 
             ${avisoVence(data.vip, sinDatos)}
+
+            ${arkoinsCard(data.arkoins)}
 
             <div class="cuenta-grid">
                 ${vipCard(data.vip, sinDatos)}
