@@ -1,4 +1,5 @@
 (function () {
+    document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
     fetch('data/site.json')
         .then(res => res.json())
         .then(site => {
