@@ -1606,6 +1606,73 @@
                     "tips": "Los dinos que puedes llevar a la arena son limitados (Rex, Therizino, Yutyrannus, Daeodon...). No se permiten voladores."
                 }
             ]
+        },
+        {
+            "name": "Dragontopia",
+            "image": "images/dragontopia.png",
+            "bosses": [
+                {
+                    "name": "Drathorak",
+                    "type": "Jefe final",
+                    "summon": "Terminal de Drathorak, en el centro de Elemental Sanctum. Se abre un portal a su arena y solo puedes entrar con criaturas voladoras.",
+                    "difficulties": [
+                        {
+                            "label": "Gamma (fácil)",
+                            "level": "55",
+                            "tributes": [
+                                "Nivel de jugador 55 o más",
+                                "Los objetos del tributo los ves en el terminal de Drathorak"
+                            ],
+                            "rewards": [
+                                "100× Elemento",
+                                "25% de probabilidad de llevarte un Drathorak tameado",
+                                "+5 niveles de jugador"
+                            ]
+                        },
+                        {
+                            "label": "Beta (media)",
+                            "level": "70",
+                            "tributes": [
+                                "Nivel de jugador 70 o más",
+                                "Los objetos del tributo los ves en el terminal de Drathorak"
+                            ],
+                            "rewards": [
+                                "400× Elemento",
+                                "50% de probabilidad de llevarte un Drathorak tameado",
+                                "+10 niveles de jugador"
+                            ]
+                        },
+                        {
+                            "label": "Alfa (difícil)",
+                            "level": "95",
+                            "tributes": [
+                                "Nivel de jugador 95 o más",
+                                "Los objetos del tributo los ves en el terminal de Drathorak"
+                            ],
+                            "rewards": [
+                                "750× Elemento",
+                                "75% de probabilidad de llevarte un Drathorak tameado",
+                                "+15 niveles de jugador"
+                            ]
+                        }
+                    ],
+                    "tips": "Está protegido por 3 placas de piedra: rómpelas con tus dragones. Cuando caen las tres se queda quieto y vulnerable, y solo le hace daño la Espada Tek dracónica golpeando su cristal de energía. Cuidado con los constructos de piedra que protegen el cristal y con los enjambres de dragones. Lleva un ejército de dragones con buen nivel."
+                }
+            ],
+            "missions": [
+                {
+                    "name": "Asalto a la fortaleza",
+                    "description": "Destruye las cuatro defensas, entra en la ciudadela, derrota al dragón campeón dominado y escapa antes de que el puesto explote."
+                },
+                {
+                    "name": "Libera a los dragones",
+                    "description": "Derrota a los minijefes dragón de piedra para conseguir las llaves de las prisiones, libera a los dragones cautivos y destruye los núcleos alquímicos del campamento."
+                },
+                {
+                    "name": "Rescate de dragones heridos",
+                    "description": "Aterriza en las islas flotantes, cura a los dragones heridos y defiéndelos de las oleadas del ejército de piedra."
+                }
+            ]
         }
     ]
 }

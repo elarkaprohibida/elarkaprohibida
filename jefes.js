@@ -42,6 +42,7 @@
                 <h4>${d.label}${d.level ? ` <span>· Nivel mín. ${d.level}</span>` : ''}</h4>
                 ${listHtml('🎁 TRIBUTOS', d.tributes)}
                 ${listHtml('🔓 ENGRAMAS TEK', d.tek)}
+                ${listHtml('🏆 RECOMPENSAS', d.rewards)}
             </div>
         `;
     }
@@ -61,14 +62,30 @@
         `;
     }
 
+    // Map missions (e.g. Dragontopia outposts), shown under the bosses.
+    function missionsHtml(missions) {
+        if (!missions || !missions.length) return '';
+        return `
+            <div class="box boss-card boss-missions">
+                <div class="boss-head"><h3>🏰 Misiones</h3></div>
+                ${missions.map(x => `
+                    <div class="boss-mission">
+                        <h4>${x.name}</h4>
+                        ${x.description ? `<p>${x.description}</p>` : ''}
+                    </div>
+                `).join('')}
+            </div>
+        `;
+    }
+
     function openMap(m) {
         mapImage.src = m.image;
         mapImage.alt = m.name;
         mapName.textContent = m.name;
         const bosses = m.bosses || [];
-        bossList.innerHTML = bosses.length
+        bossList.innerHTML = (bosses.length
             ? bosses.map(bossHtml).join('')
-            : '<div class="box"><p>Este mapa no tiene jefes.</p></div>';
+            : '<div class="box"><p>Este mapa no tiene jefes.</p></div>') + missionsHtml(m.missions);
 
         browse.hidden = true;
         panel.hidden = false;

@@ -1682,3 +1682,9 @@ button.btn {
 .site-footer-legal{ font-size:12px; color:#9a9a9a; line-height:1.5; }
 .site-footer a{ color:#00ff99; text-decoration:none; }
 .site-footer a:hover{ text-decoration:underline; }
+
+/* Misiones de un mapa (jefes.html) */
+.boss-mission{ padding:12px 0; border-top:1px solid rgba(255,255,255,0.1); text-align:left; }
+.boss-mission:first-of-type{ border-top:none; }
+.boss-mission h4{ margin:0 0 6px; color:#00ff99; }
+.boss-mission p{ margin:0; line-height:1.5; }
