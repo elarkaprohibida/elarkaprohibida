@@ -73,6 +73,8 @@ collections:
             fields:
               - {label: "Nombre", name: "name", widget: "string"}
               - {label: "Imagen", name: "image", widget: "image"}
+              - {label: "Etiqueta (ej. Parte 1)", name: "badge", widget: "string", required: false}
+          - {label: "Nota de los rotativos", name: "rotativosNota", widget: "string", required: false}
           - label: "Mapas Rotativos"
             name: "mapasRotativos"
             widget: "list"
@@ -86,6 +88,7 @@ collections:
                 fields:
                   - {label: "Nombre", name: "name", widget: "string"}
                   - {label: "Imagen", name: "image", widget: "image"}
+                  - {label: "Etiqueta (ej. Activo en enero)", name: "badge", widget: "string", required: false}
           - label: "Mods destacados"
             name: "mods"
             widget: "list"

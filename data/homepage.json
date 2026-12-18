@@ -5,26 +5,70 @@
         "Explora, construye, cría y disfruta de una experiencia equilibrada junto a otros supervivientes."
     ],
     "mapasFijos": [
-        { "name": "The Island", "image": "images/the-island.png" },
-        { "name": "Ragnarok", "image": "images/ragnarok.png" },
-        { "name": "Astraeos", "image": "images/astraeos.png" },
-        { "name": "Genesis 1", "image": "images/genesis-1.png" }
+        {
+            "name": "The Island",
+            "image": "images/the-island.png"
+        },
+        {
+            "name": "Ragnarok",
+            "image": "images/ragnarok.png"
+        },
+        {
+            "name": "Forglar",
+            "image": "images/forglar.png",
+            "badge": "Parte 1"
+        },
+        {
+            "name": "Dragontopia",
+            "image": "images/dragontopia.png"
+        },
+        {
+            "name": "Astraeos",
+            "image": "images/astraeos.png"
+        }
     ],
+    "rotativosNota": "Cada mes está activo un mapa de cada grupo.",
     "mapasRotativos": [
         {
             "label": "Grupo 1",
             "maps": [
-                { "name": "Scorched Earth", "image": "images/scorched-earth.png" },
-                { "name": "Extinción", "image": "images/extincion.png" },
-                { "name": "Lost Colony", "image": "images/lost-colony.png" }
+                {
+                    "name": "Scorched Earth",
+                    "image": "images/scorched-earth.png",
+                    "badge": "Activo en enero"
+                },
+                {
+                    "name": "Valguero",
+                    "image": "images/valguero.png"
+                }
             ]
         },
         {
             "label": "Grupo 2",
             "maps": [
-                { "name": "Aberration", "image": "images/aberration.png" },
-                { "name": "Valguero", "image": "images/valguero.png" },
-                { "name": "The Center", "image": "images/the-center.png" }
+                {
+                    "name": "The Center",
+                    "image": "images/the-center.png",
+                    "badge": "Activo en enero"
+                },
+                {
+                    "name": "Aberration",
+                    "image": "images/aberration.png"
+                }
+            ]
+        },
+        {
+            "label": "Grupo 3",
+            "maps": [
+                {
+                    "name": "Extinción",
+                    "image": "images/extincion.png",
+                    "badge": "Activo en enero"
+                },
+                {
+                    "name": "Genesis 1",
+                    "image": "images/genesis-1.png"
+                }
             ]
         }
     ],
@@ -36,10 +80,25 @@
         "✔ Máximo 6 jugadores por tribu"
     ],
     "mods": [
-        { "name": "Cyber's Structures", "icon": "https://83374.media.forgecdn.net/avatars/thumbnails/1866/964/64/64/639171341039507508.png" },
-        { "name": "Super Spyglass Plus", "icon": "https://83374.media.forgecdn.net/avatars/thumbnails/904/667/64/64/638355047673327098.png" },
-        { "name": "Mega Ark Shop Mod", "icon": "https://83374.media.forgecdn.net/avatars/thumbnails/1727/148/64/64/639098918007454733.png" },
-        { "name": "Paleo Ark Evolution", "icon": "https://83374.media.forgecdn.net/avatars/thumbnails/1767/449/64/64/639123291743513536.png" },
-        { "name": "Shiny Dinos Ascended", "icon": "https://83374.media.forgecdn.net/avatars/thumbnails/895/831/64/64/638340791557646005.png" }
+        {
+            "name": "Cyber's Structures",
+            "icon": "https://83374.media.forgecdn.net/avatars/thumbnails/1866/964/64/64/639171341039507508.png"
+        },
+        {
+            "name": "Super Spyglass Plus",
+            "icon": "https://83374.media.forgecdn.net/avatars/thumbnails/904/667/64/64/638355047673327098.png"
+        },
+        {
+            "name": "Mega Ark Shop Mod",
+            "icon": "https://83374.media.forgecdn.net/avatars/thumbnails/1727/148/64/64/639098918007454733.png"
+        },
+        {
+            "name": "Paleo Ark Evolution",
+            "icon": "https://83374.media.forgecdn.net/avatars/thumbnails/1767/449/64/64/639123291743513536.png"
+        },
+        {
+            "name": "Shiny Dinos Ascended",
+            "icon": "https://83374.media.forgecdn.net/avatars/thumbnails/895/831/64/64/638340791557646005.png"
+        }
     ]
 }

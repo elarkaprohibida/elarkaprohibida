@@ -2,6 +2,9 @@
     const welcomeTitle = document.getElementById('welcomeTitle');
     if (!welcomeTitle) return;
 
+    // Small tag on a map picture, e.g. "Parte 1" or "Activo en enero".
+    const badge = m => m.badge ? `<span class="map-badge">${m.badge}</span>` : '';
+
     fetch('data/homepage.json')
         .then(res => res.json())
         .then(home => {
@@ -14,18 +17,21 @@
             mapsGrid.innerHTML = (home.mapasFijos || []).map(m => `
                 <div class="map-card">
                     <img src="${m.image}" alt="${m.name}">
+                    ${badge(m)}
                 </div>
             `).join('');
 
             const rotativos = document.getElementById('mapsRotativos');
             if (rotativos) {
-                rotativos.innerHTML = (home.mapasRotativos || []).map(g => `
+                rotativos.innerHTML = (home.rotativosNota ? `<p class="rotativos-nota">${home.rotativosNota}</p>` : '') +
+                    (home.mapasRotativos || []).map(g => `
                     <div class="rotativos-group">
                         <h4 class="rotativos-label">${g.label}</h4>
                         <div class="maps-grid rotativos-grid">
                             ${(g.maps || []).map(m => `
                                 <div class="map-card">
                                     <img src="${m.image}" alt="${m.name}">
+                                    ${badge(m)}
                                 </div>
                             `).join('')}
                         </div>

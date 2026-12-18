@@ -662,8 +662,14 @@ a{
     align-items: stretch;
 }
 
-#mapsGrid .map-card:last-child {
-    grid-column: 2;
+/* Mapas fijos: filas de 3, la última centrada (sirve con 4, 5 o más) */
+#mapsGrid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+#mapsGrid .map-card {
+    flex: 0 0 calc((100% - 50px) / 3);
 }
 
 .maps-subheading {
@@ -1363,8 +1369,15 @@ button.btn {
         margin-top: 16px;
     }
 
-    #mapsGrid .map-card:last-child {
-        grid-column: auto;
+    #mapsGrid .map-card {
+        flex: 0 0 calc((100% - 12px) / 2);
+    }
+
+    .map-badge {
+        top: 6px;
+        left: 6px;
+        padding: 2px 6px;
+        font-size: 10px;
     }
 
     .maps-subheading {
@@ -1688,3 +1701,14 @@ button.btn {
 .boss-mission:first-of-type{ border-top:none; }
 .boss-mission h4{ margin:0 0 6px; color:#00ff99; }
 .boss-mission p{ margin:0; line-height:1.5; }
+
+/* Etiqueta en la imagen de un mapa (inicio) */
+.map-badge{
+    position:absolute; top:10px; left:10px;
+    padding:4px 10px; border-radius:8px;
+    background:rgba(0,0,0,0.75); border:1px solid #00ff99;
+    color:#00ff99; font-size:13px; font-weight:bold;
+    text-transform:uppercase; letter-spacing:0.5px;
+    pointer-events:none;
+}
+.rotativos-nota{ text-align:center; margin:10px 0 0; opacity:0.85; }
