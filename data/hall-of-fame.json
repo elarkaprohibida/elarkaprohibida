@@ -60,6 +60,19 @@
                 "*Maga*", "Mambru", "KHAN", "Winiko26", "Boromola", "Sercu",
                 "BEEF ( NOMADA )", "Rafael /C", "💀 ŞĆØŘPIØŇŞ 1837"
             ]
+        },
+        {
+            "title": "🪶 El Pluminoso Prohibido",
+            "date": "2026-12-13",
+            "image": "images/pluminoso-prohibido-2026.jpg",
+            "description": "Desafío de tameo para los amantes de Aberration: quien domara el Pluminoso con más Energía y Comida combinadas se llevaba la gloria. El ganador se llevó un Asolador nivel 450, 5.000 puntos y una Esencia Shiny a elegir; todos los demás participantes, 1.000 puntos de donación.",
+            "winners": [
+                { "position": "gold", "player": "*Maga*", "prize": "82 pts (Energía 42 + Comida 40)" }
+            ],
+            "participants": [
+                "Megu17", "♡ Kyrtash ♡", "BEEF ( NOMADA )", "Victor", "*Maga*", "Proygame",
+                "Winiko26", "Antonio28", "Topo-eguna", "Boromola", "llimonero", "KHAN"
+            ]
         }
     ]
 }
