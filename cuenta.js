@@ -102,6 +102,28 @@
         `;
     }
 
+    // Lotería Prohibida de Navidad: los décimos del jugador (van por Discord).
+    // null: no hay lotería ahora mismo, no se muestra nada.
+    function loteriaCard(l) {
+        if (!l) return '';
+        const sorteando = l.estado === 'sorteando';
+        const body = l.numeros.length ? `
+                <p class="cuenta-muted">${l.numeros.length === 1 ? 'Tu décimo' : `Tus ${l.numeros.length} décimos`}</p>
+                <div class="cuenta-decimos">
+                    ${l.numeros.map(n => `<span class="cuenta-decimo">${esc(n)}</span>`).join('')}
+                </div>
+            `
+            : sorteando ? '<p class="cuenta-muted">No compraste décimos para este sorteo.</p>'
+            : '<p class="cuenta-muted">Todavía no tienes décimos. Cómpralos en Discord con <code>!loteria</code>.</p>';
+        return `
+            <div class="box cuenta-loteria">
+                <h2>🎄 Lotería Prohibida de Navidad</h2>
+                <p>${sorteando ? '🎱 ¡El sorteo está en marcha en Discord!' : `Sorteo el ${esc(l.fecha)} · décimo a ${numero(l.precio)} Arkoins`}</p>
+                ${body}
+            </div>
+        `;
+    }
+
     function renderNoVinculado(data) {
         root.innerHTML = `
             <div class="box cuenta-header">
@@ -114,6 +136,7 @@
             </div>
 
             ${arkoinsCard(data.arkoins)}
+            ${loteriaCard(data.loteria)}
         `;
     }
 
@@ -225,6 +248,7 @@
             ${avisoVence(data.vip, sinDatos)}
 
             ${arkoinsCard(data.arkoins)}
+            ${loteriaCard(data.loteria)}
 
             <div class="cuenta-grid">
                 ${vipCard(data.vip, sinDatos)}

@@ -1334,6 +1334,7 @@ button.btn {
     .cuenta-login,
     .cuenta-header,
     .cuenta-vence,
+    .cuenta-loteria,
     .cuenta-eos {
         width: 100%;
         min-width: 0;
@@ -1658,6 +1659,36 @@ button.btn {
     font-size: 34px;
     font-weight: bold;
     color: #ffd166;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Lotería en Mi cuenta: los décimos como boletos */
+.cuenta-loteria {
+    max-width: 700px;
+    border-color: rgba(220, 60, 60, 0.6);
+}
+
+.cuenta-loteria h2 {
+    margin-top: 0;
+}
+
+.cuenta-decimos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.cuenta-decimo {
+    padding: 8px 16px;
+    border: 2px dashed #1f5e3a;
+    border-radius: 6px;
+    background: #f6efd9;
+    color: #1f5e3a;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 3px;
     font-variant-numeric: tabular-nums;
 }
 
