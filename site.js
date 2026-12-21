@@ -1,4 +1,12 @@
 (function () {
+    // Christmas decorations from 1 December to 6 January (navidad.js)
+    const hoy = new Date(), mes = hoy.getMonth(), dia = hoy.getDate();
+    if (mes === 11 || (mes === 0 && dia <= 6)) {
+        const s = document.createElement('script');
+        s.src = 'navidad.js?v=1';
+        document.head.appendChild(s);
+    }
+
     document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
     fetch('data/site.json')
         .then(res => res.json())
