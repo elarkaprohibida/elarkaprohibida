@@ -731,15 +731,18 @@ a{
 
 /* CONOCE AL STAFF */
 .staff-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
     gap: 25px;
-    width: 85%;
+    width: 90%;
+    max-width: 1400px;
     margin: 20px auto;
-    align-items: start;
 }
 
 .staff-card {
+    flex: 0 1 280px;
     width: auto;
     margin: 0;
     text-align: center;
@@ -788,6 +791,10 @@ a{
     .staff-grid {
         width: 100%;
         gap: 15px;
+    }
+
+    .staff-card {
+        flex-basis: 100%;
     }
 
     .staff-avatar {
