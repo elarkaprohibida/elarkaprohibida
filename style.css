@@ -731,20 +731,19 @@ a{
 
 /* CONOCE AL STAFF */
 .staff-grid {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 280px));
     justify-content: center;
-    align-items: stretch;
-    gap: 25px;
-    width: 90%;
+    gap: 20px;
+    width: 95%;
     max-width: 1400px;
     margin: 20px auto;
 }
 
 .staff-card {
-    flex: 0 1 280px;
     width: auto;
     margin: 0;
+    padding: 22px 18px;
     text-align: center;
 }
 
@@ -789,12 +788,9 @@ a{
 
 @media (max-width: 700px) {
     .staff-grid {
+        grid-template-columns: minmax(0, 1fr);
         width: 100%;
         gap: 15px;
-    }
-
-    .staff-card {
-        flex-basis: 100%;
     }
 
     .staff-avatar {
