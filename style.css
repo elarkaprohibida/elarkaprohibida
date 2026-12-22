@@ -42,6 +42,37 @@ header h1{
     text-shadow: 0 0 10px #00ff99;
 }
 
+/* BANNER (arriba de la cabecera, en todas las páginas) */
+.site-banner-link{
+    display:block;
+    max-width:1400px;
+    margin:0 auto 16px;
+}
+.site-banner{
+    display:block;
+    width:100%;
+    height:auto;
+    border-radius:10px;
+    border:1px solid rgba(0,255,153,0.35);
+    box-shadow:0 0 18px rgba(0,255,153,0.2);
+}
+/* home: the banner already says the name; the h1 stays for search engines */
+.titulo-oculto{
+    position:absolute;
+    width:1px;
+    height:1px;
+    overflow:hidden;
+    clip:rect(0 0 0 0);
+    white-space:nowrap;
+}
+@media (max-width:700px){
+    /* a 12:1 strip is tiny on a phone: keep the middle (the title) taller */
+    .site-banner{
+        height:56px;
+        object-fit:cover;
+    }
+}
+
 /* MENÚ */
 nav a{
     color:white;
