@@ -729,6 +729,73 @@ a{
     display: block;
 }
 
+/* CONOCE AL STAFF */
+.staff-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+    gap: 25px;
+    width: 85%;
+    margin: 20px auto;
+    align-items: start;
+}
+
+.staff-card {
+    width: auto;
+    margin: 0;
+    text-align: center;
+}
+
+.staff-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 20px rgba(0, 255, 153, 0.25);
+}
+
+.staff-avatar {
+    display: block;
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #00ff99;
+    box-shadow: 0 0 18px rgba(0, 255, 153, 0.45);
+    background: #0b1a13;
+}
+
+.staff-avatar-vacio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 46px;
+    font-weight: bold;
+    color: #00ff99;
+    text-shadow: 0 0 10px rgba(0, 255, 153, 0.6);
+}
+
+.staff-name {
+    margin: 0;
+    color: #00ff99;
+    word-break: break-word;
+}
+
+.staff-bio {
+    margin: 10px 0 0;
+    opacity: 0.9;
+    line-height: 1.45;
+}
+
+@media (max-width: 700px) {
+    .staff-grid {
+        width: 100%;
+        gap: 15px;
+    }
+
+    .staff-avatar {
+        width: 110px;
+        height: 110px;
+    }
+}
+
 /* SALÓN DE LA FAMA */
 .events-list {
     display: grid;
