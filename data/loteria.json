@@ -1,0 +1,177 @@
+{
+    "sorteos": [
+        {
+            "titulo": "Lotería Prohibida de Navidad 2026",
+            "fecha": "22 de diciembre de 2026",
+            "imagen": "images/loteria-2026.jpg",
+            "precio": 50,
+            "decimos": 175,
+            "jugadores": 30,
+            "bote": 8750,
+            "reintegro": {
+                "terminacion": "5",
+                "arkoins": 50,
+                "decimos": [
+                    {
+                        "numero": "115",
+                        "jugador": "Txusma"
+                    },
+                    {
+                        "numero": "245",
+                        "jugador": "Álvaro"
+                    },
+                    {
+                        "numero": "475",
+                        "jugador": "🐈‍⬛Wikio_O🐈‍⬛"
+                    },
+                    {
+                        "numero": "495",
+                        "jugador": "Álvaro"
+                    },
+                    {
+                        "numero": "555",
+                        "jugador": "tains09"
+                    },
+                    {
+                        "numero": "715",
+                        "jugador": "leonasoul9"
+                    },
+                    {
+                        "numero": "755",
+                        "jugador": "cacharro94"
+                    },
+                    {
+                        "numero": "815",
+                        "jugador": "tains09"
+                    },
+                    {
+                        "numero": "825",
+                        "jugador": "Dcavah"
+                    },
+                    {
+                        "numero": "835",
+                        "jugador": "Javii"
+                    },
+                    {
+                        "numero": "875",
+                        "jugador": "♡ Kyrtash ♡"
+                    },
+                    {
+                        "numero": "905",
+                        "jugador": "Álvaro"
+                    },
+                    {
+                        "numero": "915",
+                        "jugador": "Elifabet"
+                    },
+                    {
+                        "numero": "935",
+                        "jugador": "Victor"
+                    },
+                    {
+                        "numero": "055",
+                        "jugador": "Dcavah"
+                    },
+                    {
+                        "numero": "075",
+                        "jugador": "Boromola"
+                    }
+                ]
+            },
+            "repartido": 9550,
+            "ganadores": 19,
+            "premios": [
+                {
+                    "tipo": "gordo",
+                    "numero": "605",
+                    "jugador": "Rafael /C",
+                    "arkoins": 4819
+                },
+                {
+                    "tipo": "segundo",
+                    "numero": "804",
+                    "jugador": "♡ Kyrtash ♡",
+                    "arkoins": 1312
+                },
+                {
+                    "tipo": "tercero",
+                    "numero": "143",
+                    "jugador": "Carcarujo1.0",
+                    "arkoins": 875
+                },
+                {
+                    "tipo": "cuarto",
+                    "numero": "405",
+                    "jugador": "Dcavah",
+                    "arkoins": 437
+                },
+                {
+                    "tipo": "cuarto",
+                    "numero": "408",
+                    "jugador": "Matador117RTX",
+                    "arkoins": 437
+                },
+                {
+                    "tipo": "pedrea",
+                    "numero": "657",
+                    "jugador": "♡ Kyrtash ♡",
+                    "arkoins": 87
+                },
+                {
+                    "tipo": "pedrea",
+                    "numero": "117",
+                    "jugador": "Matador117RTX",
+                    "arkoins": 87
+                },
+                {
+                    "tipo": "pedrea",
+                    "numero": "181",
+                    "jugador": "Carlaa",
+                    "arkoins": 87
+                },
+                {
+                    "tipo": "pedrea",
+                    "numero": "554",
+                    "jugador": "Taiky",
+                    "arkoins": 87
+                },
+                {
+                    "tipo": "pedrea",
+                    "numero": "110",
+                    "jugador": "llimonero",
+                    "arkoins": 87
+                },
+                {
+                    "tipo": "pedrea",
+                    "numero": "202",
+                    "jugador": "Carcarujo1.0",
+                    "arkoins": 87
+                },
+                {
+                    "tipo": "pedrea",
+                    "numero": "264",
+                    "jugador": "Javii",
+                    "arkoins": 87
+                },
+                {
+                    "tipo": "pedrea",
+                    "numero": "134",
+                    "jugador": "♡ Kyrtash ♡",
+                    "arkoins": 87
+                },
+                {
+                    "tipo": "pedrea",
+                    "numero": "312",
+                    "jugador": "Topo-eguna",
+                    "arkoins": 87
+                },
+                {
+                    "tipo": "pedrea",
+                    "numero": "222",
+                    "jugador": "Carcarujo1.0",
+                    "arkoins": 87
+                }
+            ]
+        }
+    ]
+}

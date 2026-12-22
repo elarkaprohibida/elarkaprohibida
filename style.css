@@ -830,6 +830,144 @@ a{
     }
 }
 
+/* LOTERÍA */
+.loteria-sorteo {
+    width: 95%;
+    max-width: 1200px;
+    margin: 0 auto 40px;
+}
+
+.loteria-sorteo .box {
+    width: auto;
+}
+
+.loteria-cartel {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 20px 0;
+    border-radius: 12px;
+    border: 2px solid #e2b04a;
+    box-shadow: 0 0 24px rgba(226, 176, 74, 0.35);
+}
+
+.loteria-datos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.loteria-datos div {
+    padding: 14px 10px;
+    border-radius: 10px;
+    background: rgba(0, 255, 153, 0.06);
+    border: 1px solid rgba(0, 255, 153, 0.25);
+    text-align: center;
+}
+
+.loteria-datos strong {
+    display: block;
+    font-size: 30px;
+    color: #e2b04a;
+}
+
+.loteria-datos span {
+    font-size: 14px;
+    opacity: 0.85;
+}
+
+.loteria-premios {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.loteria-premio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    padding: 20px 12px;
+    text-align: center;
+}
+
+.loteria-gordo {
+    grid-column: 1 / -1;
+    border-color: #e2b04a;
+    box-shadow: 0 0 22px rgba(226, 176, 74, 0.4);
+}
+
+.loteria-icono { font-size: 34px; }
+
+.loteria-tipo {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 14px;
+    opacity: 0.85;
+}
+
+.loteria-numero {
+    font-size: 44px;
+    font-weight: bold;
+    letter-spacing: 6px;
+    color: #ff5a6e;
+    text-shadow: 0 0 10px rgba(255, 90, 110, 0.4);
+}
+
+.loteria-gordo .loteria-numero { font-size: 72px; }
+
+.loteria-jugador {
+    font-weight: bold;
+    color: #00ff99;
+    word-break: break-word;
+}
+
+.loteria-arkoins { color: #e2b04a; font-weight: bold; }
+
+.loteria-pedrea {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.loteria-pedrea div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: rgba(0, 255, 153, 0.06);
+    border: 1px solid rgba(0, 255, 153, 0.2);
+}
+
+.loteria-pedrea .loteria-numero { font-size: 22px; letter-spacing: 2px; }
+.loteria-pedrea .loteria-arkoins { margin-left: auto; }
+
+.loteria-reintegros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.loteria-reintegros span {
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: rgba(226, 176, 74, 0.1);
+    border: 1px solid rgba(226, 176, 74, 0.35);
+}
+
+.loteria-reintegros b { color: #ff5a6e; margin-right: 4px; }
+
+@media (max-width: 700px) {
+    .loteria-sorteo { width: 100%; }
+    .loteria-gordo .loteria-numero { font-size: 54px; }
+}
+
 /* SALÓN DE LA FAMA */
 .events-list {
     display: grid;
