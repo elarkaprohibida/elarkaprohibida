@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Rajdhani:wght@600;700&display=swap");
+
 body{
     margin:0;
     font-family: Arial, sans-serif;
@@ -30,16 +32,48 @@ body::after{
 }
 /* CABECERA */
 header{
-    background: rgba(0,0,0,0.8);
-    padding:20px;
+    position:relative;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(0,255,153,0.10), transparent 60%),
+        linear-gradient(180deg, rgba(4,14,10,0.92), rgba(0,0,0,0.85));
+    padding:20px 20px 0;
     text-align:center;
-    border-bottom:2px solid #00ff99;
+    border-bottom:none;
+}
+/* gold line under the header, fading at the ends */
+header::after{
+    content:"";
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    height:2px;
+    background:linear-gradient(90deg, transparent, #b8862f 15%, #ffe39a 50%, #b8862f 85%, transparent);
+    box-shadow:0 0 12px rgba(255,214,120,0.45);
 }
 
+/* Page title: carved gold letters like the banner (site.js puts the words in .titulo-texto
+   and the emoji in .titulo-emoji, so the emoji keep their colours). */
 header h1{
-    color:#00ff99;
     margin:0;
-    text-shadow: 0 0 10px #00ff99;
+    font-family:"Cinzel", Georgia, serif;
+    font-weight:900;
+    font-size:40px;
+    letter-spacing:3px;
+    line-height:1.2;
+    color:#ffd98a;
+}
+.titulo-texto{
+    background:linear-gradient(180deg, #fff6d6 0%, #ffd98a 38%, #d79b3c 62%, #8a5a1c 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    -webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 2px 0 #3a2508) drop-shadow(0 0 10px rgba(0,255,153,0.35));
+}
+.titulo-emoji{
+    margin-right:0.25em;
+    filter:drop-shadow(0 0 8px rgba(0,255,153,0.45));
 }
 
 /* BANNER (arriba de la cabecera, en todas las páginas) */
@@ -73,24 +107,76 @@ header h1{
     }
 }
 
-/* MENÚ */
-nav a{
-    color:white;
-    text-decoration:none;
-    margin:10px;
-    padding:10px 14px;
-    border-radius:8px;
-    border:1px solid transparent;
-    transition:0.3s;
+/* MENÚ: a row of tabs, each with its icon (by link, so the pages' HTML stays plain) */
+nav{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:6px;
+    max-width:1500px;
+    margin:14px auto 0;
+    padding:0 0 14px;
 }
+nav a{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    margin:0;
+    padding:7px 13px 6px;
+    font-family:"Rajdhani", Arial, sans-serif;
+    font-weight:700;
+    font-size:16px;
+    letter-spacing:0.6px;
+    text-transform:uppercase;
+    color:#f1e6c8;
+    text-decoration:none;
+    word-break:normal;
+    white-space:nowrap;
+    border-radius:8px 8px 4px 4px;
+    border:1px solid rgba(255,214,120,0.18);
+    border-bottom:2px solid rgba(0,255,153,0.35);
+    background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(0,0,0,0.35));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.06);
+    transition:transform 0.2s, background 0.2s, color 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+nav a::before{
+    font-size:15px;
+    line-height:1;
+    filter:saturate(1.2);
+}
+nav a[href="index.html"]::before{ content:"🏠"; }
+nav a[href="normas.html"]::before{ content:"📜"; }
+nav a[href="donaciones.html"]::before{ content:"💰"; }
+nav a[href="discord.html"]::before{ content:"💬"; }
+nav a[href="dinos.html"]::before{ content:"🦖"; }
+nav a[href="exclusivos.html"]::before{ content:"🌟"; }
+nav a[href="guia.html"]::before{ content:"📘"; }
+nav a[href="engramas.html"]::before{ content:"🔨"; }
+nav a[href="jefes.html"]::before{ content:"🐉"; }
+nav a[href="hall-of-fame.html"]::before{ content:"🏆"; }
+nav a[href="staff.html"]::before{ content:"👥"; }
+nav a[href="loteria.html"]::before{ content:"🎫"; }
+nav a[href="galeria.html"]::before{ content:"🖼️"; }
+nav a[href="cuenta.html"]::before{ content:"👤"; }
 
 nav a:hover{
-    background:#00ff99;
-    color:black;
-    border:1px solid #00ff99;
-    box-shadow:0 0 15px #00ff99;
-    transform:scale(1.05);
+    color:#1b1206;
+    background:linear-gradient(180deg, #fff1c4, #f2c463 55%, #c98d2e);
+    border-color:#ffe39a;
+    border-bottom-color:#00ff99;
+    box-shadow:0 0 14px rgba(255,214,120,0.55), 0 4px 10px rgba(0,0,0,0.4);
+    transform:translateY(-2px);
 }
+/* the page you are on (site.js marks it) */
+nav a[aria-current="page"]{
+    color:#00ff99;
+    background:linear-gradient(180deg, rgba(0,255,153,0.22), rgba(0,40,24,0.6));
+    border-color:rgba(0,255,153,0.6);
+    border-bottom-color:#ffe39a;
+    box-shadow:0 0 14px rgba(0,255,153,0.35), inset 0 0 10px rgba(0,255,153,0.15);
+    text-shadow:0 0 8px rgba(0,255,153,0.6);
+}
+nav a[aria-current="page"]:hover{ color:#1b1206; text-shadow:none; }
 /* CONTENIDO */
 .container{
     text-align:center;
@@ -109,12 +195,6 @@ nav a:hover{
     transition:0.3s;
 }
 
-header h1{
-    color:#00ff99;
-    margin:0;
-    text-shadow:0 0 15px #00ff99;
-    font-size:40px;
-}
 /* LINKS */
 a{
     color:#00ff99;
@@ -1528,23 +1608,18 @@ button.btn {
     }
 
     header h1 {
-        font-size: 28px;
+        font-size: 26px;
+        letter-spacing: 1.5px;
     }
 
     nav {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 6px;
+        gap: 5px;
         margin-top: 12px;
     }
 
     nav a {
-        margin: 0;
-        padding: 7px 11px;
+        padding: 6px 10px 5px;
         font-size: 14px;
-        border-color: rgba(0, 255, 153, 0.3);
-        background: rgba(0, 0, 0, 0.4);
     }
 
     .container {

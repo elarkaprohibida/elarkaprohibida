@@ -7,6 +7,29 @@
         document.head.appendChild(s);
     }
 
+    // Page title: emoji apart from the words, so the words can be gold and the emoji keep their colours.
+    document.querySelectorAll('header h1:not(.titulo-oculto)').forEach(h1 => {
+        const texto = h1.textContent.trim();
+        const m = texto.match(/^((?:\p{Extended_Pictographic}|\uFE0F|\u200D)+)\s*(.*)$/u);
+        h1.textContent = '';
+        if (m) {
+            const emoji = document.createElement('span');
+            emoji.className = 'titulo-emoji';
+            emoji.textContent = m[1];
+            h1.appendChild(emoji);
+        }
+        const palabras = document.createElement('span');
+        palabras.className = 'titulo-texto';
+        palabras.textContent = m ? m[2] : texto;
+        h1.appendChild(palabras);
+    });
+
+    // Menu: mark the page you are on.
+    const pagina = location.pathname.split('/').pop() || 'index.html';
+    document.querySelectorAll('nav a').forEach(a => {
+        if (a.getAttribute('href') === pagina) a.setAttribute('aria-current', 'page');
+    });
+
     document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
     fetch('data/site.json')
         .then(res => res.json())
