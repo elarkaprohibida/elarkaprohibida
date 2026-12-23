@@ -868,6 +868,13 @@ input:focus { border-color: var(--green); box-shadow: 0 0 0 1px var(--green), 0 
 .cuenta-big { font-family: var(--head-font); color: var(--gold); }
 .cuenta-avatar { border-radius: 50%; border: 2px solid var(--line-strong); box-shadow: 0 0 14px rgba(0, 255, 153, 0.35); }
 .cuenta-decimo { border-radius: 0; }
+/* VIP on the left; Tribu and Nevera only as tall as their content, EOS ID under them */
+@media (min-width: 901px) {
+    .cuenta-grid { align-items: start; grid-template-rows: auto 1fr; }
+    .cuenta-grid > .cuenta-card { align-self: stretch; }
+    .cuenta-grid > .cuenta-card:first-child { grid-row: span 2; }
+    .cuenta-grid > .cuenta-eos { grid-column: 2 / -1; max-width: none; width: auto; }
+}
 
 /* dino walker: above the new footer */
 .dino-walker { z-index: 30; }

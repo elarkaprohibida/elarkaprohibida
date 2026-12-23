@@ -304,12 +304,12 @@
                 ${vipCard(data.vip, sinDatos)}
                 ${tribuCard(data.tribu, sinDatos)}
                 ${neveraCard(data.nevera, sinDatos)}
-            </div>
 
-            <div class="box cuenta-eos">
-                <h2>🆔 EOS ID</h2>
-                <code class="cuenta-eos-id">${esc(ark.eos)}</code>
-                <button class="btn" data-action="copy" data-eos="${esc(ark.eos)}">Copiar</button>
+                <div class="box cuenta-eos">
+                    <h2>🆔 EOS ID</h2>
+                    <code class="cuenta-eos-id">${esc(ark.eos)}</code>
+                    <button class="btn" data-action="copy" data-eos="${esc(ark.eos)}">Copiar</button>
+                </div>
             </div>
         `;
         cargarMapas(data.online);
