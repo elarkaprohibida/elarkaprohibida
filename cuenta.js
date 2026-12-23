@@ -124,8 +124,52 @@
         `;
     }
 
+    // Live player counts per map (counts only, from the bot), with the map
+    // the player is on highlighted. Filled in after the page is drawn.
+    function mapasCard() {
+        return `
+            <div class="box cuenta-mapas">
+                <div class="cuenta-mapas-head"><h2>Mapas ahora</h2><span class="cuenta-mapas-total" id="cuentaMapasTotal"></span></div>
+                <div class="cuenta-mapas-lista" id="cuentaMapas"><p class="cuenta-muted">Consultando los servidores…</p></div>
+                <a class="cuenta-mapas-ver" href="index.html#mapas">Ver todos los mapas</a>
+            </div>
+        `;
+    }
+
+    async function cargarMapas(onlineEn) {
+        const lista = document.getElementById('cuentaMapas');
+        if (!lista) return;
+        try {
+            const [estado, home] = await Promise.all([
+                fetch(`${API}/public/mapas`, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+                fetch('data/homepage.json').then(r => r.json())
+            ]);
+            const mapas = [...(home.mapasFijos || []), ...(home.mapasRotativos || []).flatMap(g => g.maps || g.mapas || [])]
+                .filter(m => m.clave && estado.mapas[m.clave])
+                .map(m => ({ name: m.name, ...estado.mapas[m.clave] }));
+            if (!mapas.length) throw new Error('sin mapas');
+            const aqui = m => onlineEn && m.name.toLowerCase() === String(onlineEn).toLowerCase();
+            mapas.sort((a, b) => (aqui(b) - aqui(a)) || (b.jugadores - a.jugadores) || a.name.localeCompare(b.name));
+            const total = mapas.reduce((n, m) => n + (m.online ? m.jugadores : 0), 0);
+            document.getElementById('cuentaMapasTotal').textContent = `${numero(total)} en línea`;
+            lista.innerHTML = mapas.map(m => {
+                const pct = m.online && m.plazas ? Math.min(100, Math.round(m.jugadores / m.plazas * 100)) : 0;
+                return `
+                    <div class="cuenta-mapa${aqui(m) ? ' aqui' : ''}${m.online ? '' : ' apagado'}">
+                        <i class="dot"></i>
+                        <span class="nombre">${esc(m.name)}${aqui(m) ? ' <em>Estás aquí</em>' : ''}</span>
+                        <span class="barra"><i style="width:${pct}%"></i></span>
+                        <b>${m.online ? `${numero(m.jugadores)}/${numero(m.plazas)}` : 'Apagado'}</b>
+                    </div>`;
+            }).join('');
+        } catch (e) {
+            lista.innerHTML = '<p class="cuenta-muted">No se pudo consultar el estado de los mapas.</p>';
+        }
+    }
+
     function renderNoVinculado(data) {
         root.innerHTML = `
+            <div class="cuenta-top">
             <div class="box cuenta-header">
                 ${discordHeader(data.discord)}
                 <p class="cuenta-aviso">Tu Discord todavía no está vinculado a ninguna cuenta de ARK.</p>
@@ -136,8 +180,11 @@
             </div>
 
             ${arkoinsCard(data.arkoins)}
+            ${mapasCard()}
+            </div>
             ${loteriaCard(data.loteria)}
         `;
+        cargarMapas(null);
     }
 
     function noDisponible() {
@@ -236,6 +283,7 @@
             : '<span class="cuenta-offline">⚪ Desconectado</span>';
 
         root.innerHTML = `
+            <div class="cuenta-top">
             <div class="box cuenta-header">
                 ${discordHeader(data.discord)}
                 <div class="cuenta-ark-name">🦖 ${esc(ark.nombre)}</div>
@@ -245,9 +293,11 @@
                 ${logoutButton()}
             </div>
 
-            ${avisoVence(data.vip, sinDatos)}
-
             ${arkoinsCard(data.arkoins)}
+            ${mapasCard()}
+            </div>
+
+            ${avisoVence(data.vip, sinDatos)}
             ${loteriaCard(data.loteria)}
 
             <div class="cuenta-grid">
@@ -262,6 +312,7 @@
                 <button class="btn" data-action="copy" data-eos="${esc(ark.eos)}">Copiar</button>
             </div>
         `;
+        cargarMapas(data.online);
     }
 
     async function load() {
