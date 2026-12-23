@@ -990,3 +990,4 @@ button.ev { display: block; width: 100%; text-align: left; font: inherit; color:
 .modal { min-width: 0; }
 @media (max-width: 1100px) { .modal { grid-template-columns: minmax(0, 1fr); } .modal > * { min-width: 0; } }
 #mapaJugadores { white-space: nowrap; }
+#mapaJefes[hidden] { display: none; }

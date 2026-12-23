@@ -114,6 +114,12 @@
         $('mapaPaso3').textContent = nombre ? 'Busca el nombre del servidor:' : `Busca «EL ARKA PROHIBIDA» y elige ${m.name}.`;
     }
 
+    // Which maps have a bosses page (Forglar, for example, has none yet).
+    let jefesMapas = null;
+    fetch('data/jefes.json').then(r => r.json()).then(cfg => {
+        jefesMapas = new Set((cfg.maps || []).map(m => String(m.name).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')));
+    }).catch(() => {});
+
     function abrir(nombre) {
         const m = todos.find(x => x.name === nombre);
         if (!m) return;
@@ -123,6 +129,10 @@
         $('mapaTipo').textContent = m._tipo;
         $('mapaTipo').className = 'pill' + (m.badge ? ' gold' : '');
         $('mapaTribu').textContent = tribuMax;
+        // straight to this map's bosses (jefes.js opens it from the #)
+        const slug = String(m.name).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        $('mapaJefes').href = 'jefes.html#' + slug;
+        $('mapaJefes').hidden = jefesMapas !== null && !jefesMapas.has(slug);
         rellenarEstado(m);
         modal.hidden = false;
         modal.querySelector('.close').focus();

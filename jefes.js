@@ -78,7 +78,13 @@
         `;
     }
 
+    // "Extinción" -> "extincion", "The Island" -> "the-island": links like
+    // jefes.html#the-island (the home page's map popup) open that map.
+    const mapaSlug = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    let mapas = [];
+
     function openMap(m) {
+        history.replaceState(null, '', '#' + mapaSlug(m.name));
         mapImage.src = m.image;
         mapImage.alt = m.name;
         mapName.textContent = m.name;
@@ -93,6 +99,7 @@
     }
 
     function closeMap() {
+        history.replaceState(null, '', location.pathname + location.search);
         panel.hidden = true;
         browse.hidden = false;
     }
@@ -102,7 +109,8 @@
     fetch('data/jefes.json')
         .then(res => res.json())
         .then(cfg => {
-            (cfg.maps || []).forEach(m => {
+            mapas = cfg.maps || [];
+            mapas.forEach(m => {
                 const count = (m.bosses || []).length;
                 const card = document.createElement('button');
                 card.type = 'button';
@@ -114,5 +122,12 @@
                 card.addEventListener('click', () => openMap(m));
                 mapsGrid.appendChild(card);
             });
+            desdeEnlace();
         });
+
+    function desdeEnlace() {
+        const m = mapas.find(x => mapaSlug(x.name) === decodeURIComponent(location.hash.slice(1)));
+        if (m) openMap(m);
+    }
+    window.addEventListener('hashchange', desdeEnlace);
 })();
