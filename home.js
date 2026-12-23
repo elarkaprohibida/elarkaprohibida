@@ -72,7 +72,7 @@
     function iconoDe(texto) {
         const t = texto.toLowerCase();
         if (/punto|hora/.test(t)) return 'clock';
-        if (/tienda|dino/.test(t)) return 'dino';
+        if (/tienda|cat[aá]logo|dino/.test(t)) return 'dino';
         if (/evento|sorteo/.test(t)) return 'calendar';
         if (/admin|staff/.test(t)) return 'shield';
         if (/tribu|jugador/.test(t)) return 'tribe';

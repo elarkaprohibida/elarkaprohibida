@@ -12,11 +12,11 @@ locale: "es"
 
 collections:
   - name: "dinos"
-    label: "Tienda de Dinos"
+    label: "Catálogo de Dinos"
     files:
       - file: "data/dinos.json"
         name: "dinos"
-        label: "Dinos (Tienda normal)"
+        label: "Dinos (Catálogo normal)"
         fields:
           - {label: "Extra por variante Aberrante", name: "aberranteExtra", widget: "number", value_type: "int"}
           - label: "Dinos"
