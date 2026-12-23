@@ -154,6 +154,21 @@ header.topbar::after {
 .menu > .item > a:hover::after,
 .menu > .item > button:hover::after { transform: scaleX(1); }
 .menu > .item.open svg.chev { transform: rotate(180deg); }
+@media (min-width: 1101px) and (max-width: 1440px) {
+    .menu { gap: 0; }
+    .menu > .item > a,
+    .menu > .item > button { padding: 0 10px; letter-spacing: 1.2px; }
+}
+@media (min-width: 1101px) and (max-width: 1240px) {
+    .menu > .item > a,
+    .menu > .item > button { padding: 0 7px; font-size: 13px; letter-spacing: 0.8px; }
+}
+@media (min-width: 1101px) and (max-width: 1180px) {
+    /* the header buttons show only their icons so the menu fits on one line */
+    .actions .btn-ghost[href="cuenta.html"],
+    .actions .btn[data-discord-href] { font-size: 0; gap: 0; padding: 0 12px; min-width: 0; height: 42px; }
+    .actions .btn svg { width: 20px; height: 20px; }
+}
 
 .dropdown {
     position: absolute;

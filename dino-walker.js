@@ -25,15 +25,30 @@
         ['.....##..##', '.....#...##', '.....#', '.....##'],
         ['.....##..##', '.....##...#', '..........#', '..........##']
     ];
+    // Santa hat from 1 December to 6 January (same dates as navidad.js); R = red, W = white
+    const SANTA = [
+        '...........RRRRR',
+        '.........RRRRRRRR',
+        '........WWRR.RRRRRR',
+        '........WW...RRRRRRR',
+        '...........WWWWWWWWWW',
+        '...........WWWWWWWWWW'
+    ];
+    const hoy = new Date(), mes = hoy.getMonth(), dia = hoy.getDate();
+    const HAT = (mes === 11 || (mes === 0 && dia <= 6)) ? SANTA : [];
+    const COLOR = { R: '#e8262d', W: '#ffffff' };
+
     const PX = 3;
     const COLS = 22;
-    const ROWS = BODY.length + 4;
+    const TOP = HAT.length;
+    const ROWS = TOP + BODY.length + 4;
 
     function rects(rows, offsetY) {
         let out = '';
         rows.forEach((row, y) => {
             [...row].forEach((c, x) => {
                 if (c === '#') out += `<rect x="${x}" y="${y + offsetY}" width="1" height="1"/>`;
+                else if (COLOR[c]) out += `<rect x="${x}" y="${y + offsetY}" width="1" height="1" fill="${COLOR[c]}"/>`;
             });
         });
         return out;
@@ -46,8 +61,9 @@
     dino.style.height = ROWS * PX + 'px';
     dino.innerHTML =
         `<svg viewBox="0 0 ${COLS} ${ROWS}" shape-rendering="crispEdges">` +
-        rects(BODY, 0) +
-        LEGS.map((legs, i) => `<g class="dino-legs dino-legs-${i}">${rects(legs, BODY.length)}</g>`).join('') +
+        rects(HAT, 0) +
+        rects(BODY, TOP) +
+        LEGS.map((legs, i) => `<g class="dino-legs dino-legs-${i}">${rects(legs, TOP + BODY.length)}</g>`).join('') +
         '</svg>';
     document.body.appendChild(dino);
 
