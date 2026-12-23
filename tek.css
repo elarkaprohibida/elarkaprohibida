@@ -190,7 +190,8 @@ header.topbar::after {
     box-shadow: none;
     transform: none;
 }
-.dropdown a::before { content: none; }
+.dropdown a::before,
+.menu a[href]::before { content: none; display: none; }
 .dropdown a:hover,
 .dropdown a[aria-current="page"] { background: rgba(0, 255, 153, 0.07); border-left-color: var(--green); color: var(--text); transform: none; box-shadow: none; }
 .dropdown svg { width: 22px; height: 22px; flex: none; color: var(--green); }
