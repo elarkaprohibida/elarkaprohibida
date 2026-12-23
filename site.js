@@ -3,32 +3,64 @@
     const hoy = new Date(), mes = hoy.getMonth(), dia = hoy.getDate();
     if (mes === 11 || (mes === 0 && dia <= 6)) {
         const s = document.createElement('script');
-        s.src = 'navidad.js?v=1';
+        s.src = 'navidad.js?v=2';
         document.head.appendChild(s);
     }
 
-    // Page title: emoji apart from the words, so the words can be gold and the emoji keep their colours.
-    document.querySelectorAll('header h1:not(.titulo-oculto)').forEach(h1 => {
-        const texto = h1.textContent.trim();
-        const m = texto.match(/^((?:\p{Extended_Pictographic}|\uFE0F|\u200D)+)\s*(.*)$/u);
-        h1.textContent = '';
-        if (m) {
-            const emoji = document.createElement('span');
-            emoji.className = 'titulo-emoji';
-            emoji.textContent = m[1];
-            h1.appendChild(emoji);
-        }
-        const palabras = document.createElement('span');
-        palabras.className = 'titulo-texto';
-        palabras.textContent = m ? m[2] : texto;
-        h1.appendChild(palabras);
-    });
+    // ---------- top bar: dropdowns and the phone menu ----------
+    const barra = document.querySelector('header.topbar');
+    if (barra) {
+        const cerrarTodo = except => barra.querySelectorAll('.menu .item.open').forEach(it => {
+            if (it === except) return;
+            it.classList.remove('open');
+            it.querySelector('button')?.setAttribute('aria-expanded', 'false');
+        });
+        barra.querySelectorAll('.menu .item > button').forEach(b => {
+            b.addEventListener('click', () => {
+                const item = b.parentElement;
+                const abrir = !item.classList.contains('open');
+                cerrarTodo(item);
+                item.classList.toggle('open', abrir);
+                b.setAttribute('aria-expanded', String(abrir));
+            });
+        });
+        const burger = barra.querySelector('.burger');
+        burger?.addEventListener('click', () => {
+            const abierto = barra.classList.toggle('menu-open');
+            burger.setAttribute('aria-expanded', String(abierto));
+            burger.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
+        });
+        document.addEventListener('click', e => { if (!barra.contains(e.target)) { cerrarTodo(); barra.classList.remove('menu-open'); } });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') { cerrarTodo(); barra.classList.remove('menu-open'); } });
+    }
 
-    // Menu: mark the page you are on.
-    const pagina = location.pathname.split('/').pop() || 'index.html';
-    document.querySelectorAll('nav a').forEach(a => {
-        if (a.getAttribute('href') === pagina) a.setAttribute('aria-current', 'page');
-    });
+    // ---------- no emojis in the page ----------
+    // The data files (event titles, captions, names, packs...) still have their emojis;
+    // the design uses icons instead, so text added to the page is cleaned as it arrives.
+    // ©, ® and ™ stay.
+    const EMOJI = /(?:\p{Extended_Pictographic}|\p{Regional_Indicator}|\uFE0F|\u200D|\u20E3)+\s?/gu;
+    const GUARDAR = /^[\u00A9\u00AE\u2122]$/;
+    const limpiarTexto = t => t.replace(EMOJI, m => (GUARDAR.test(m.trim()) ? m : ''));
+    function limpiar(nodo) {
+        if (nodo.nodeType === 3) {
+            if (nodo.parentElement?.closest('code, textarea, script, style')) return;
+            const nuevo = limpiarTexto(nodo.nodeValue);
+            if (nuevo !== nodo.nodeValue) nodo.nodeValue = nuevo;
+            return;
+        }
+        if (nodo.nodeType !== 1 || nodo.closest('svg, script, style, code, textarea')) return;
+        const w = document.createTreeWalker(nodo, NodeFilter.SHOW_TEXT);
+        const textos = [];
+        while (w.nextNode()) textos.push(w.currentNode);
+        textos.forEach(limpiar);
+        nodo.querySelectorAll?.('img[alt]').forEach(img => { img.alt = limpiarTexto(img.alt); });
+    }
+    window.sinEmoji = limpiarTexto;
+    limpiar(document.body);
+    new MutationObserver(cambios => cambios.forEach(c => {
+        if (c.type === 'characterData') limpiar(c.target);
+        else c.addedNodes.forEach(limpiar);
+    })).observe(document.body, { childList: true, subtree: true, characterData: true });
 
     document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
     fetch('data/site.json')
@@ -38,7 +70,7 @@
                 el.href = site.discordInvite;
             });
             document.querySelectorAll('[data-discord-qr]').forEach(el => {
-                el.src = 'https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=' + encodeURIComponent(site.discordInvite);
+                el.src = 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=' + encodeURIComponent(site.discordInvite);
             });
 
             const communityText = document.getElementById('discordCommunityText');

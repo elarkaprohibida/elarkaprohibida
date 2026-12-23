@@ -15,7 +15,7 @@
     fetch('data/galeria.json')
         .then(res => res.json())
         .then(cfg => {
-            const intro = document.getElementById('galeriaIntro');
+            const intro = document.getElementById('pageIntro');
             if (intro) intro.textContent = cfg.intro;
 
             fotos = cfg.fotos || [];

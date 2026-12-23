@@ -7,74 +7,135 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ARKA PROHIBIDA</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="tek.css?v=1">
 </head>
 
 <body>
 
-<header>
-    <a class="site-banner-link" href="index.html"><img class="site-banner" src="images/banner.jpg" alt="El Arka Prohibida" width="2172" height="172"></a>
-    <h1 class="titulo-oculto">🦖 ARKA PROHIBIDA</h1>
-
-<nav>
-    <a href="index.html">Inicio</a>
-    <a href="normas.html">Normas</a>
-    <a href="donaciones.html">Donaciones</a>
-    <a href="discord.html">Discord</a>
-    <a href="dinos.html">Dinos</a>
-    <a href="exclusivos.html">Exclusivos</a>
-    <a href="guia.html">Guía</a>
-    <a href="engramas.html">Engramas</a>
-    <a href="jefes.html">Jefes</a>
-    <a href="hall-of-fame.html">Salón de la Fama</a>
-    <a href="staff.html">Staff</a>
-    <a href="loteria.html">Lotería</a>
-    <a href="galeria.html">Galería</a>
-    <a href="cuenta.html">Mi cuenta</a>
-</nav>
-
-
+<header class="topbar">
+    <a class="brand" href="index.html"><img src="images/logo.webp" alt="" width="48" height="48"><span><b>EL ARKA PROHIBIDA</b><small>ARK: SURVIVAL ASCENDED · PVE</small></span></a>
+    <nav class="menu" aria-label="Menú principal">
+        <div class="item on"><a href="index.html" aria-current="page">Inicio</a></div>
+        <div class="item">
+            <button type="button" aria-expanded="false">Servidor <svg class="chev" aria-hidden="true"><use href="icons.svg#i-chev"/></svg></button>
+            <div class="dropdown">
+                <a href="normas.html"><svg class="" aria-hidden="true"><use href="icons.svg#i-scroll"/></svg><span><b>Normas</b><small>Reglas del servidor</small></span></a>
+                <a href="guia.html"><svg class="" aria-hidden="true"><use href="icons.svg#i-book"/></svg><span><b>Guía de tameo</b><small>Cómo tamear cada dino</small></span></a>
+                <a href="engramas.html"><svg class="" aria-hidden="true"><use href="icons.svg#i-hammer"/></svg><span><b>Engramas</b><small>Crafteo y materiales</small></span></a>
+                <a href="jefes.html"><svg class="" aria-hidden="true"><use href="icons.svg#i-boss"/></svg><span><b>Jefes</b><small>Jefes y engramas Tek</small></span></a>
+            </div>
+        </div>
+        <div class="item">
+            <button type="button" aria-expanded="false">Tienda <svg class="chev" aria-hidden="true"><use href="icons.svg#i-chev"/></svg></button>
+            <div class="dropdown">
+                <a href="dinos.html"><svg class="" aria-hidden="true"><use href="icons.svg#i-dino"/></svg><span><b>Tienda de dinos</b><small>Dinos con tus puntos</small></span></a>
+                <a href="exclusivos.html"><svg class="" aria-hidden="true"><use href="icons.svg#i-star"/></svg><span><b>Dinos exclusivos</b><small>Únicos para un jugador</small></span></a>
+                <a href="donaciones.html"><svg class="" aria-hidden="true"><use href="icons.svg#i-gem"/></svg><span><b>Packs y donaciones</b><small>Apoya al servidor</small></span></a>
+            </div>
+        </div>
+        <div class="item">
+            <button type="button" aria-expanded="false">Comunidad <svg class="chev" aria-hidden="true"><use href="icons.svg#i-chev"/></svg></button>
+            <div class="dropdown">
+                <a href="staff.html"><svg class="" aria-hidden="true"><use href="icons.svg#i-team"/></svg><span><b>Conoce al staff</b><small>Quién está detrás</small></span></a>
+                <a href="hall-of-fame.html"><svg class="" aria-hidden="true"><use href="icons.svg#i-trophy"/></svg><span><b>Salón de la Fama</b><small>Eventos y ganadores</small></span></a>
+                <a href="galeria.html"><svg class="" aria-hidden="true"><use href="icons.svg#i-image"/></svg><span><b>Galería</b><small>Capturas de la comunidad</small></span></a>
+                <a href="loteria.html"><svg class="" aria-hidden="true"><use href="icons.svg#i-ticket"/></svg><span><b>Lotería</b><small>Resultados de los sorteos</small></span></a>
+                <a href="discord.html"><svg class="" aria-hidden="true"><use href="icons.svg#i-discord"/></svg><span><b>Discord</b><small>Únete a la comunidad</small></span></a>
+            </div>
+        </div>
+        <div class="item solo-movil"><a href="cuenta.html">Mi cuenta</a></div>
+    </nav>
+    <div class="actions">
+        <a class="btn btn-ghost btn-sm" href="cuenta.html"><svg class="" aria-hidden="true"><use href="icons.svg#i-user"/></svg> Mi cuenta</a>
+        <a class="btn btn-sm" data-discord-href target="_blank" rel="noopener"><svg class="" aria-hidden="true"><use href="icons.svg#i-discord"/></svg> Discord</a>
+        <button type="button" class="burger" aria-label="Abrir menú" aria-expanded="false"><svg class="" aria-hidden="true"><use href="icons.svg#i-burger"/></svg></button>
+    </div>
 </header>
+
+<main>
+<section class="hero">
+    <div class="hero-art"></div>
+    <div>
+        <span class="tag mono"><i class="dot"></i> Servidor PvE · ARK: Survival Ascended</span>
+        <h1><span class="gold">El Arka</span><span class="glow">Prohibida</span></h1>
+        <div class="lead" id="welcomeText"></div>
+        <div class="cta">
+            <a class="btn" data-discord-href target="_blank" rel="noopener"><svg aria-hidden="true"><use href="icons.svg#i-discord"/></svg> Únete al Discord</a>
+            <a class="btn btn-ghost" href="#mapas">Ver mapas <svg aria-hidden="true"><use href="icons.svg#i-arrow"/></svg></a>
+        </div>
+    </div>
+    <div class="hud" aria-hidden="true">
+        <svg class="rings" viewBox="0 0 420 420"><g fill="none" stroke="#00ff99">
+            <circle cx="210" cy="210" r="200" stroke-opacity=".15"/>
+            <circle class="spin" cx="210" cy="210" r="182" stroke-opacity=".5" stroke-dasharray="2 10" stroke-width="3"/>
+            <circle class="spin-rev" cx="210" cy="210" r="160" stroke-opacity=".35" stroke-dasharray="90 30 10 30"/>
+            <path d="M210 10 A200 200 0 0 1 400 160" stroke="#ffd98a" stroke-opacity=".8" stroke-width="2"/>
+            <path d="M30 300 A200 200 0 0 0 150 400" stroke-opacity=".8" stroke-width="2"/>
+            <path d="M210 0v24M210 396v24M0 210h24M396 210h24" stroke-opacity=".7" stroke-width="2"/>
+        </g></svg>
+        <img src="images/logo.webp" alt="">
+        <div class="readout r1">MAPAS<b id="hudMapas">—</b></div>
+        <div class="readout r2">COMUNIDAD<b><span data-discord-miembros>—</span> SUPERVIVIENTES</b></div>
+    </div>
+</section>
+
+<div class="stats">
+    <div class="stat"><svg aria-hidden="true"><use href="icons.svg#i-map"/></svg><div><b id="statMapas">—</b><span id="statMapasTxt">Mapas</span></div></div>
+    <div class="stat"><svg aria-hidden="true"><use href="icons.svg#i-clock"/></svg><div><b id="statPuntos">—</b><span>Puntos por hora jugada</span></div></div>
+    <div class="stat"><svg aria-hidden="true"><use href="icons.svg#i-tribe"/></svg><div><b id="statTribu">—</b><span>Jugadores máximo por tribu</span></div></div>
+    <div class="stat"><svg aria-hidden="true"><use href="icons.svg#i-discord"/></svg><div><b data-discord-miembros>—</b><span>Miembros en Discord</span></div></div>
+</div>
 
 <div class="container">
 
-<div class="box">
-    <h2 id="welcomeTitle"></h2>
-    <div id="welcomeText"></div>
+<section class="section" id="mapas">
+    <div class="section-head"><div><span class="mono">// 01 — Mapas</span><h2>Elige tu mapa</h2></div><div class="rule"></div><p>Pulsa en un mapa para ver cuánta gente hay ahora y cómo entrar.</p></div>
+    <div class="maps" id="mapsGrid"></div>
+    <div class="rot" id="mapsRotativos"></div>
+    <p class="rot-nota" id="rotNota"></p>
+</section>
+
+<section class="section">
+    <div class="section-head"><div><span class="mono">// 02 — Características</span><h2>Por qué jugar aquí</h2></div><div class="rule"></div></div>
+    <div class="features" id="featuresList"></div>
+    <div class="mono-strip"><span class="mono">// Mods destacados</span><div class="rule"></div></div>
+    <div class="mods" id="modList"></div>
+</section>
+
+<div class="panel band ticks">
+    <div><span class="mono">// Comunidad</span><h2>Únete a <span data-discord-miembros>nuestros</span> supervivientes</h2><p>Eventos, sorteos, soporte del staff y el casino prohibido, todo en nuestro Discord.</p></div>
+    <a class="btn btn-discord" data-discord-href target="_blank" rel="noopener"><svg aria-hidden="true"><use href="icons.svg#i-discord"/></svg> Entrar al Discord</a>
 </div>
 
-<div class="content-row">
-
-    <div class="box maps-box">
-        <h2>🗺️ Mapas Disponibles</h2>
-
-        <h3 class="maps-subheading">📌 Mapas Fijos</h3>
-        <div class="maps-grid" id="mapsGrid"></div>
-
-        <h3 class="maps-subheading with-divider">🔄 Mapas Rotativos</h3>
-        <div id="mapsRotativos"></div>
-    </div>
-
-    <div class="side-column">
-
-        <div class="box">
-            <h2>⭐ Características</h2>
-            <div id="featuresList"></div>
-        </div>
-
-        <div class="box">
-            <h2>🔧 Mods Destacados</h2>
-            <div class="mod-list" id="modList"></div>
-        </div>
-
-    </div>
-
 </div>
+</main>
 
-<div class="discord-float">
-    <h2>💬 Discord</h2>
-    <p class="discord-stats" id="discordStats">👥 Cargando...</p>
-    <img class="qr-code" data-discord-qr alt="Código QR del Discord">
-    <a class="btn discord-btn" data-discord-href target="_blank">🟦 UNIRSE</a>
+<div class="modal-bg" id="mapaModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mapaNombre">
+        <button type="button" class="close" aria-label="Cerrar"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="2"/></svg></button>
+        <div class="shot" id="mapaFoto"><div class="over"><span class="pill" id="mapaTipo"></span><h3 id="mapaNombre"></h3></div></div>
+        <div class="body">
+            <div class="live cargando" id="mapaLive"><i class="dot"></i><div><b id="mapaEstado">CONSULTANDO…</b><div class="meter"><i id="mapaBarra"></i></div></div><div class="count"><strong id="mapaJugadores">— / —</strong><span>jugadores ahora</span></div></div>
+            <div class="specs">
+                <div><b>x4</b><span>Rates</span></div>
+                <div><b>No wipe</b><span>Nunca se borra</span></div>
+                <div><b id="mapaTribu">6</b><span>Por tribu</span></div>
+                <div class="wide"><b>PC · Xbox · PS5</b><span>Crossplay entre plataformas</span></div>
+            </div>
+            <span class="mono">// Cómo entrar</span>
+            <ol class="steps">
+                <li><span>Abre ARK: Survival Ascended <svg aria-hidden="true"><use href="icons.svg#i-arrow"/></svg> Unirse a partida <svg aria-hidden="true"><use href="icons.svg#i-arrow"/></svg> No oficial.</span></li>
+                <li><span>Activa «Mostrar servidores de jugadores».</span></li>
+                <li><span id="mapaPaso3">Busca el nombre del servidor:</span></li>
+            </ol>
+            <div class="copy" id="mapaCopia"><code id="mapaServidor"></code><button type="button" class="btn btn-ghost btn-sm" id="mapaCopiar">Copiar</button></div>
+            <div class="row">
+                <a class="btn btn-sm" data-discord-href target="_blank" rel="noopener"><svg aria-hidden="true"><use href="icons.svg#i-tribe"/></svg> Registrar tribu</a>
+                <a class="btn btn-ghost btn-sm" href="jefes.html"><svg aria-hidden="true"><use href="icons.svg#i-boss"/></svg> Jefes del mapa</a>
+            </div>
+            <p class="note" id="mapaNota">Estado en directo · se actualiza cada minuto</p>
+        </div>
+    </div>
 </div>
 
 <script src="site.js"></script>

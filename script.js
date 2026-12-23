@@ -1,21 +1,18 @@
+// Discord member and online counts from the public invite, into every
+// [data-discord-miembros] and [data-discord-online] on the page.
 (async function () {
-    const el = document.getElementById('discordStats');
-    if (!el) return;
-
+    const miembros = document.querySelectorAll('[data-discord-miembros]');
+    const online = document.querySelectorAll('[data-discord-online]');
+    if (!miembros.length && !online.length) return;
     try {
         const site = await fetch('data/site.json').then(r => r.json());
         const inviteCode = site.discordInvite.split('/').pop();
-        const res = await fetch(`https://discord.com/api/v10/invites/${inviteCode}?with_counts=true`);
-        const data = await res.json();
-
-        if (data && typeof data.approximate_member_count === 'number') {
-            const members = data.approximate_member_count.toLocaleString('es-ES');
-            const online = data.approximate_presence_count.toLocaleString('es-ES');
-            el.textContent = `👥 ${members} miembros · 🟢 ${online} en línea`;
-        } else {
-            el.style.display = 'none';
-        }
-    } catch (e) {
-        el.style.display = 'none';
+        const data = await fetch(`https://discord.com/api/v10/invites/${inviteCode}?with_counts=true`).then(r => r.json());
+        if (typeof data.approximate_member_count !== 'number') return;
+        const n = x => x.toLocaleString('es-ES');
+        miembros.forEach(el => { el.textContent = n(data.approximate_member_count); });
+        online.forEach(el => { el.textContent = n(data.approximate_presence_count); });
+    } catch {
+        // the placeholders stay
     }
 })();

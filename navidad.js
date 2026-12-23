@@ -1,13 +1,12 @@
 // Christmas decorations, loaded by site.js on every page from 1 December to 6 January.
-// Lights along the header and the Discord box, trees beside the title, and on the home
-// page a banner for the Lotería Prohibida de Navidad until the draw day ends.
+// Lights along the top bar, a tree on each side of the page title, a Feliz Navidad tag on
+// the home page and light snow.
 // Outside those dates nothing is loaded: no need to remove anything after the holidays.
 (function () {
-    const LOTERIA_HASTA = new Date('2026-12-23T00:00:00+01:00'); // end of 22 Dec, Spain time
 
     const css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = 'navidad.css?v=1';
+    css.href = 'navidad.css?v=2';
     document.head.appendChild(css);
     document.documentElement.classList.add('navidad');
 
@@ -50,39 +49,38 @@
         </svg>`;
     }
 
-    function decorar() {
-        const header = document.querySelector('header');
-        if (header) {
-            guirnalda(header, 42);
-            const h1 = header.querySelector('h1');
-            if (h1) {
-                h1.insertAdjacentHTML('afterbegin', arbol('izq'));
-                h1.insertAdjacentHTML('beforeend', arbol('der'));
-            }
+    // Snow: a few dozen flakes falling over the page (none with reduced motion, see tek.css).
+    function nieve() {
+        const capa = document.createElement('div');
+        capa.className = 'navidad-nieve';
+        capa.setAttribute('aria-hidden', 'true');
+        const n = window.innerWidth < 700 ? 22 : 45;
+        for (let i = 0; i < n; i++) {
+            const c = document.createElement('i');
+            const t = (2 + Math.random() * 4).toFixed(1);
+            c.style.cssText = `left:${(Math.random() * 100).toFixed(2)}%;--t:${t}px;--o:${(0.35 + Math.random() * 0.5).toFixed(2)};` +
+                `--d:${(9 + Math.random() * 12).toFixed(1)}s;--r:-${(Math.random() * 20).toFixed(1)}s;--x:${(Math.random() * 60 - 30).toFixed(0)}px`;
+            capa.appendChild(c);
         }
+        document.body.appendChild(capa);
+    }
+
+    function decorar() {
+        // lights hanging from the top bar
+        const header = document.querySelector('header');
+        if (header) guirnalda(header, 42);
+        // a tree on each side of the page title
+        const h1 = document.querySelector('.page-head h1') || document.querySelector('header h1:not(.titulo-oculto)');
+        if (h1) {
+            h1.insertAdjacentHTML('afterbegin', arbol('izq'));
+            h1.insertAdjacentHTML('beforeend', arbol('der'));
+        }
+        // home: a "Feliz Navidad" tag next to the server tag
+        const tag = document.querySelector('.hero .tag');
+        if (tag) tag.insertAdjacentHTML('afterend', '<span class="navidad-tag">' + arbol('izq') + ' Feliz Navidad</span>');
         const discord = document.querySelector('.discord-float');
         if (discord) guirnalda(discord, 30);
-
-        // Lotería banner: home page only, until the draw is over
-        const bienvenida = document.getElementById('welcomeTitle');
-        if (bienvenida && new Date() < LOTERIA_HASTA) {
-            const caja = bienvenida.closest('.box');
-            caja.insertAdjacentHTML('beforebegin', `
-                <div class="box navidad-loteria">
-                    <img class="navidad-decimo" src="images/navidad/decimo.png" alt="Décimo de la Lotería Prohibida">
-                    <div class="navidad-loteria-texto">
-                        <h2>🎄 Lotería Prohibida de Navidad</h2>
-                        <p>Décimos a <strong>50 Arkoins</strong>, números del <strong>000</strong> al <strong>999</strong>.
-                        El bote sube con cada décimo vendido y se reparte entero: Gordo, segundo, tercero, cuartos, pedrea y reintegro.</p>
-                        <p class="navidad-fecha">📅 Sorteo en directo en Discord el <strong>22 de diciembre</strong></p>
-                        <a class="btn discord-btn" data-navidad-discord target="_blank" rel="noopener">🎫 Compra tu décimo en Discord</a>
-                    </div>
-                </div>`);
-            guirnalda(caja.previousElementSibling, 34);
-            fetch('data/site.json').then(r => r.json()).then(site => {
-                document.querySelectorAll('[data-navidad-discord]').forEach(a => { a.href = site.discordInvite; });
-            }).catch(() => {});
-        }
+        nieve();
     }
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', decorar);

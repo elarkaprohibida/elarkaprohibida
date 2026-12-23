@@ -7,24 +7,29 @@
     "mapasFijos": [
         {
             "name": "The Island",
-            "image": "images/the-island.png"
+            "image": "images/mapas/the-island.webp",
+            "clave": "island"
         },
         {
             "name": "Ragnarok",
-            "image": "images/ragnarok.png"
+            "image": "images/mapas/ragnarok.webp",
+            "clave": "ragnarok"
         },
         {
             "name": "Forglar",
-            "image": "images/forglar.png",
-            "badge": "Parte 1"
+            "image": "images/mapas/forglar.webp",
+            "badge": "Parte 1",
+            "clave": "forglar"
         },
         {
             "name": "Dragontopia",
-            "image": "images/dragontopia.png"
+            "image": "images/mapas/dragontopia.webp",
+            "clave": "dragontopia"
         },
         {
             "name": "Astraeos",
-            "image": "images/astraeos.png"
+            "image": "images/mapas/astraeos.webp",
+            "clave": "astraeos"
         }
     ],
     "rotativosNota": "Cada mes está activo un mapa de cada grupo.",
@@ -34,12 +39,12 @@
             "maps": [
                 {
                     "name": "Scorched Earth",
-                    "image": "images/scorched-earth.png",
+                    "image": "images/mapas/scorched-earth.webp",
                     "badge": "Activo en enero"
                 },
                 {
                     "name": "Valguero",
-                    "image": "images/valguero.png"
+                    "image": "images/mapas/valguero.webp"
                 }
             ]
         },
@@ -48,12 +53,14 @@
             "maps": [
                 {
                     "name": "The Center",
-                    "image": "images/the-center.png",
-                    "badge": "Activo en enero"
+                    "image": "images/mapas/the-center.webp",
+                    "badge": "Activo en enero",
+                    "clave": "thecenter"
                 },
                 {
                     "name": "Aberration",
-                    "image": "images/aberration.png"
+                    "image": "images/mapas/aberration.webp",
+                    "clave": "aberration2"
                 }
             ]
         },
@@ -62,12 +69,14 @@
             "maps": [
                 {
                     "name": "Extinción",
-                    "image": "images/extincion.png",
-                    "badge": "Activo en enero"
+                    "image": "images/mapas/extincion.webp",
+                    "badge": "Activo en enero",
+                    "clave": "extinction"
                 },
                 {
                     "name": "Genesis 1",
-                    "image": "images/genesis-1.png"
+                    "image": "images/mapas/genesis-1.webp",
+                    "clave": "genesis"
                 }
             ]
         }

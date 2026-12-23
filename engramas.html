@@ -7,32 +7,56 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Engramas y Crafteo - ARKA PROHIBIDA</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="tek.css?v=1">
 </head>
 
 <body>
 
-<header>
-    <a class="site-banner-link" href="index.html"><img class="site-banner" src="images/banner.jpg" alt="El Arka Prohibida" width="2172" height="172"></a>
-    <h1>🔨 ENGRAMAS Y CRAFTEO</h1>
-
-<nav>
-    <a href="index.html">Inicio</a>
-    <a href="normas.html">Normas</a>
-    <a href="donaciones.html">Donaciones</a>
-    <a href="discord.html">Discord</a>
-    <a href="dinos.html">Dinos</a>
-    <a href="exclusivos.html">Exclusivos</a>
-    <a href="guia.html">Guía</a>
-    <a href="engramas.html">Engramas</a>
-    <a href="jefes.html">Jefes</a>
-    <a href="hall-of-fame.html">Salón de la Fama</a>
-    <a href="staff.html">Staff</a>
-    <a href="loteria.html">Lotería</a>
-    <a href="galeria.html">Galería</a>
-    <a href="cuenta.html">Mi cuenta</a>
-</nav>
-
+<header class="topbar">
+    <a class="brand" href="index.html"><img src="images/logo.webp" alt="" width="48" height="48"><span><b>EL ARKA PROHIBIDA</b><small>ARK: SURVIVAL ASCENDED · PVE</small></span></a>
+    <nav class="menu" aria-label="Menú principal">
+        <div class="item"><a href="index.html">Inicio</a></div>
+        <div class="item on">
+            <button type="button" aria-expanded="false">Servidor <svg class="chev" aria-hidden="true"><use href="icons.svg#i-chev"/></svg></button>
+            <div class="dropdown">
+                <a href="normas.html"><svg class="" aria-hidden="true"><use href="icons.svg#i-scroll"/></svg><span><b>Normas</b><small>Reglas del servidor</small></span></a>
+                <a href="guia.html"><svg class="" aria-hidden="true"><use href="icons.svg#i-book"/></svg><span><b>Guía de tameo</b><small>Cómo tamear cada dino</small></span></a>
+                <a href="engramas.html" aria-current="page"><svg class="" aria-hidden="true"><use href="icons.svg#i-hammer"/></svg><span><b>Engramas</b><small>Crafteo y materiales</small></span></a>
+                <a href="jefes.html"><svg class="" aria-hidden="true"><use href="icons.svg#i-boss"/></svg><span><b>Jefes</b><small>Jefes y engramas Tek</small></span></a>
+            </div>
+        </div>
+        <div class="item">
+            <button type="button" aria-expanded="false">Tienda <svg class="chev" aria-hidden="true"><use href="icons.svg#i-chev"/></svg></button>
+            <div class="dropdown">
+                <a href="dinos.html"><svg class="" aria-hidden="true"><use href="icons.svg#i-dino"/></svg><span><b>Tienda de dinos</b><small>Dinos con tus puntos</small></span></a>
+                <a href="exclusivos.html"><svg class="" aria-hidden="true"><use href="icons.svg#i-star"/></svg><span><b>Dinos exclusivos</b><small>Únicos para un jugador</small></span></a>
+                <a href="donaciones.html"><svg class="" aria-hidden="true"><use href="icons.svg#i-gem"/></svg><span><b>Packs y donaciones</b><small>Apoya al servidor</small></span></a>
+            </div>
+        </div>
+        <div class="item">
+            <button type="button" aria-expanded="false">Comunidad <svg class="chev" aria-hidden="true"><use href="icons.svg#i-chev"/></svg></button>
+            <div class="dropdown">
+                <a href="staff.html"><svg class="" aria-hidden="true"><use href="icons.svg#i-team"/></svg><span><b>Conoce al staff</b><small>Quién está detrás</small></span></a>
+                <a href="hall-of-fame.html"><svg class="" aria-hidden="true"><use href="icons.svg#i-trophy"/></svg><span><b>Salón de la Fama</b><small>Eventos y ganadores</small></span></a>
+                <a href="galeria.html"><svg class="" aria-hidden="true"><use href="icons.svg#i-image"/></svg><span><b>Galería</b><small>Capturas de la comunidad</small></span></a>
+                <a href="loteria.html"><svg class="" aria-hidden="true"><use href="icons.svg#i-ticket"/></svg><span><b>Lotería</b><small>Resultados de los sorteos</small></span></a>
+                <a href="discord.html"><svg class="" aria-hidden="true"><use href="icons.svg#i-discord"/></svg><span><b>Discord</b><small>Únete a la comunidad</small></span></a>
+            </div>
+        </div>
+        <div class="item solo-movil"><a href="cuenta.html">Mi cuenta</a></div>
+    </nav>
+    <div class="actions">
+        <a class="btn btn-ghost btn-sm" href="cuenta.html"><svg class="" aria-hidden="true"><use href="icons.svg#i-user"/></svg> Mi cuenta</a>
+        <a class="btn btn-sm" data-discord-href target="_blank" rel="noopener"><svg class="" aria-hidden="true"><use href="icons.svg#i-discord"/></svg> Discord</a>
+        <button type="button" class="burger" aria-label="Abrir menú" aria-expanded="false"><svg class="" aria-hidden="true"><use href="icons.svg#i-burger"/></svg></button>
+    </div>
 </header>
+
+<section class="page-head">
+    <span class="mono crumbs">Servidor / <b>Engramas</b></span>
+    <h1>Engramas y <span class="gold">crafteo</span></h1>
+    <p>Busca un objeto y mira qué materiales necesitas. Cambia la cantidad y se calcula todo solo.</p>
+</section>
 
 <div class="container">
 
@@ -63,11 +87,6 @@
 
 </div>
 
-<div class="discord-float">
-    <h2>💬 Discord</h2>
-    <img class="qr-code" data-discord-qr alt="Código QR del Discord">
-    <a class="btn discord-btn" data-discord-href target="_blank">🟦 UNIRSE</a>
-</div>
 
 <script src="site.js"></script>
 <script src="dino-walker.js"></script>
