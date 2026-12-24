@@ -28,7 +28,7 @@
 }
 
 /* Month calendar in the homepage hero */
-.hero-cal { width: 330px; margin: 0; padding: 18px 18px 14px; justify-self: center; text-shadow: none; background: rgba(3, 12, 9, 0.78); }
+.hero-cal { box-sizing: border-box; width: 400px; margin: 0; padding: 18px 18px 14px; justify-self: center; text-shadow: none; background: rgba(3, 12, 9, 0.78); }
 .cal-cabecera { display: grid; grid-template-columns: 28px 1fr 28px; grid-template-rows: auto auto; align-items: center; text-align: center; margin-bottom: 10px; }
 .cal-cabecera .mono { grid-column: 2; font-size: 10px; }
 .cal-cabecera b { grid-column: 2; font-family: var(--head-font); font-size: 20px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); }
@@ -37,7 +37,7 @@
 .cal-flecha:hover { border-color: var(--line-strong); background: rgba(0, 255, 153, 0.08); }
 .cal-semana, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
 .cal-semana span { text-align: center; font-family: var(--mono); font-size: 10px; color: var(--muted); padding-bottom: 4px; }
-.cal-dia { position: relative; height: 38px; padding: 4px 0 0; display: flex; flex-direction: column; align-items: center; gap: 3px; font: inherit; font-size: 13px; color: #cfe3da; background: rgba(0, 255, 153, 0.03); border: 1px solid rgba(0, 255, 153, 0.07); cursor: default; }
+.cal-dia { box-sizing: border-box; position: relative; height: 42px; padding: 4px 0 0; display: flex; flex-direction: column; align-items: center; gap: 3px; font: inherit; font-size: 13px; color: #cfe3da; background: rgba(0, 255, 153, 0.03); border: 1px solid rgba(0, 255, 153, 0.07); cursor: default; }
 .cal-dia.vacio { background: none; border-color: transparent; }
 .cal-dia.pasado { color: #5f7f72; }
 .cal-dia.con { cursor: pointer; background: rgba(0, 255, 153, 0.07); border-color: var(--line); }
@@ -57,10 +57,26 @@
 .cal-todo { display: block; margin-top: 10px; font-size: 10px; text-align: right; text-decoration: none; }
 .evento.resaltado { border-color: var(--gold); box-shadow: 0 0 28px rgba(255, 217, 138, 0.35); }
 
-/* three columns when there is room; between 1101 and 1349 px the logo makes way */
-@media (min-width: 1350px) { .hero.con-cal { grid-template-columns: minmax(0, 1fr) auto auto; } }
+/* three columns when there is room, with the calendar centred between the text
+   and the logo; between 1101 and 1349 px the logo makes way */
+@media (min-width: 1350px) {
+    .hero.con-cal { grid-template-columns: minmax(0, 1fr) auto auto; }
+    .hero.con-cal .hud { zoom: 0.75; }
+}
+@media (min-width: 1750px) {
+    .hero.con-cal { grid-template-columns: 640px minmax(0, 1fr) auto; }
+    .hero.con-cal .hud { zoom: 1; }
+    .hero-cal { width: 440px; }
+    .hero-cal .cal-dia { height: 48px; font-size: 15px; }
+}
+@media (min-width: 2100px) {
+    .hero-cal { width: 520px; }
+    .hero-cal .cal-dia { height: 56px; font-size: 17px; }
+    .hero-cal .cal-cabecera b { font-size: 26px; }
+    .hero-cal .cal-leyenda, .hero-cal .cal-detalle a { font-size: 14px; }
+}
 @media (min-width: 1101px) and (max-width: 1349px) { .hero.con-cal { grid-template-columns: minmax(0, 1fr) auto; } .hero.con-cal .hud { display: none; } }
-@media (max-width: 1100px) { .hero-cal { width: 100%; max-width: 380px; } }
+@media (max-width: 1100px) { .hero-cal { width: 100%; max-width: 420px; } }
 
 /* Desafío en curso */
 .desafio { margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); overflow: hidden; border-color: rgba(255, 217, 138, 0.45); }
