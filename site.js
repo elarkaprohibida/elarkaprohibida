@@ -1,4 +1,12 @@
 (function () {
+    // ---------- visit counter (panel → Web → Visitas web) ----------
+    // Page name and where the visitor came from; no cookies, nothing personal.
+    // A ping every minute while the tab is visible keeps "ahora mismo" right.
+    const VISITA = 'https://arka-bot.taila5bb06.ts.net/public/visita';
+    const avisar = datos => { try { navigator.sendBeacon?.(VISITA, JSON.stringify(datos)); } catch (e) { /* never break the page */ } };
+    avisar({ p: location.pathname, r: document.referrer });
+    setInterval(() => { if (document.visibilityState === 'visible') avisar({ t: 'ping' }); }, 60000);
+
     // Christmas decorations from 1 December to 6 January (navidad.js)
     const hoy = new Date(), mes = hoy.getMonth(), dia = hoy.getDate();
     if (mes === 11 || (mes === 0 && dia <= 6)) {
