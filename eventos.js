@@ -123,9 +123,10 @@
         { clave: 'puntos', nombre: 'Doble puntos', color: '#ffe14d', re: /doble|x2|puntos/ },
         { clave: 'mapas', nombre: 'Mapas', color: '#8db5a4', re: /^cambio de mapas/ }
     ];
+    const FIN_DESAFIO = { clave: 'desafio', nombre: 'Fin de desafío', color: '#ff6ec7' };
     const OTRO = { clave: 'otro', nombre: 'Otros', color: '#e4f3ec' };
     const sinAcentos = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-    const tipoDe = e => TIPOS.find(t => t.re.test(sinAcentos(e.nombre))) || OTRO;
+    const tipoDe = e => e.plazo ? FIN_DESAFIO : TIPOS.find(t => t.re.test(sinAcentos(e.nombre))) || OTRO;
 
     // Madrid calendar day of a moment, as 'YYYY-MM-DD'.
     const diaDe = d => parte(new Date(d), { year: 'numeric', month: '2-digit', day: '2-digit' }).split('/').reverse().join('-');
@@ -181,7 +182,7 @@
             <div class="cal-semana">${['L', 'M', 'X', 'J', 'V', 'S', 'D'].map(x => `<span>${x}</span>`).join('')}</div>
             <div class="cal-grid">${celdas.join('')}</div>
             ${elegidos ? `<div class="cal-detalle">${elegidos.map(e => `
-                <a href="eventos.html#evento-${esc(e.id)}"><i style="background:${tipoDe(e).color}"></i><span>${esc(e.nombre)}</span><small>${e.soloFecha ? 'Todo el día' : hora(new Date(e.inicio))}</small></a>`).join('')}</div>` : ''}
+                <a ${e.plazo ? `href="${esc(e.url)}" target="_blank" rel="noopener"` : `href="eventos.html#evento-${esc(e.id)}"`}><i style="background:${tipoDe(e).color}"></i><span>${esc(e.nombre)}</span><small>${e.soloFecha ? 'Todo el día' : (e.plazo ? 'Hasta las ' : '') + hora(new Date(e.inicio))}</small></a>`).join('')}</div>` : ''}
             <div class="cal-leyenda">${tiposMes.size
                 ? [...tiposMes].map(t => `<span><i style="background:${t.color}"></i>${t.nombre}</span>`).join('')
                 : '<span class="cal-nada">Sin eventos este mes</span>'}</div>
@@ -235,7 +236,9 @@
         if (rot) todos.push(rot);
         todos.sort((a, b) => (cuenta(b).vivo ? 1 : 0) - (cuenta(a).vivo ? 1 : 0) || new Date(a.inicio) - new Date(b.inicio));
 
-        calEventos = [...todos, ...(ev?.pasados || [])];
+        // Desafíos go on the day they end; the link opens the announcement in Discord.
+        const plazos = (ev?.plazos || []).map(p => ({ ...p, inicio: p.fin, plazo: true }));
+        calEventos = [...todos, ...plazos, ...(ev?.pasados || [])];
         pintarCalendario();
 
         const desafio = ev?.desafio || null;
