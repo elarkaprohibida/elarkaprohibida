@@ -61,3 +61,15 @@
 @media (min-width: 1350px) { .hero.con-cal { grid-template-columns: minmax(0, 1fr) auto auto; } }
 @media (min-width: 1101px) and (max-width: 1349px) { .hero.con-cal { grid-template-columns: minmax(0, 1fr) auto; } .hero.con-cal .hud { display: none; } }
 @media (max-width: 1100px) { .hero-cal { width: 100%; max-width: 380px; } }
+
+/* Desafío en curso */
+.desafio { margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); overflow: hidden; border-color: rgba(255, 217, 138, 0.45); }
+.desafio.sin-imagen { grid-template-columns: 1fr; }
+.desafio-img { width: 100%; height: 100%; min-height: 240px; max-height: 460px; object-fit: cover; display: block; border-right: 1px solid rgba(255, 217, 138, 0.3); }
+.desafio-info { padding: 24px 26px; }
+.desafio-info h3 { margin: 10px 0 6px; font-family: var(--head-font); font-size: 28px; letter-spacing: 1px; text-transform: uppercase; color: var(--gold); }
+#desafioPortada .desafio-img { max-height: 320px; }
+@media (max-width: 900px) {
+    .desafio { grid-template-columns: 1fr; }
+    .desafio-img { min-height: 0; max-height: 300px; border-right: 0; border-bottom: 1px solid rgba(255, 217, 138, 0.3); }
+}

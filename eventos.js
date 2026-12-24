@@ -7,6 +7,8 @@
     const paginaProximos = $('eventosProximos');
     const paginaPasados = $('eventosPasados');
     const calendario = $('heroCalendario');
+    const desafioPagina = $('desafioActual');
+    const desafioPortada = $('desafioPortada');
     if (!tiraPortada && !paginaProximos && !calendario) return;
 
     const TZ = 'Europe/Madrid';
@@ -206,6 +208,26 @@
     }
     pintarCalendario();
 
+
+    // ---------- current desafío (latest staff post in #desafíos) ----------
+    function desafioHtml(d, corta) {
+        const fecha = parte(new Date(d.fecha), { day: 'numeric', month: 'long' });
+        return `
+            <article class="panel ticks desafio${d.imagen ? '' : ' sin-imagen'}">
+                ${d.imagen ? `<img class="desafio-img" src="${esc(d.imagen)}" alt="" loading="lazy">` : ''}
+                <div class="desafio-info">
+                    <span class="pill gold">Desafío en curso</span>
+                    <h3>${esc(d.titulo)}</h3>
+                    <p class="evento-cuando mono">Anunciado el ${esc(fecha)}</p>
+                    <p class="evento-desc${corta ? ' corta' : ''}">${descripcion(d.texto)}</p>
+                    <div class="evento-pie">
+                        ${d.participar ? `<a class="btn btn-sm" href="${esc(d.participar)}" target="_blank" rel="noopener">Apuntarme</a>` : ''}
+                        <a class="btn btn-sm btn-ghost" href="${esc(d.url)}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="icons.svg#i-discord"/></svg> Ver el anuncio</a>
+                    </div>
+                </div>
+            </article>`;
+    }
+
     let todos = [];
     function pintar(ev, home) {
         const rot = cambioDeMapas(home);
@@ -216,9 +238,12 @@
         calEventos = [...todos, ...(ev?.pasados || [])];
         pintarCalendario();
 
+        const desafio = ev?.desafio || null;
+        if (desafioPagina) desafioPagina.innerHTML = desafio ? desafioHtml(desafio, false) : '';
+        if (desafioPortada) desafioPortada.innerHTML = desafio ? desafioHtml(desafio, true) : '';
         if (tiraPortada) {
             const lista = $('proximosEventosLista');
-            if (!todos.length) { tiraPortada.hidden = true; return; }
+            if (!todos.length && !desafio) { tiraPortada.hidden = true; return; }
             lista.innerHTML = todos.slice(0, 3).map(e => tarjeta(e, { corta: true })).join('');
             tiraPortada.hidden = false;
         }
