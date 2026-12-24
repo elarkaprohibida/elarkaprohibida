@@ -1,0 +1,28 @@
+/* Eventos (eventos.html and the homepage strip) */
+.eventos-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; align-items: start; }
+.evento { margin: 0; padding: 0; display: flex; flex-direction: column; overflow: hidden; }
+.evento-img { width: 100%; aspect-ratio: 16 / 7; object-fit: cover; display: block; border-bottom: 1px solid var(--line); }
+.evento-cuerpo { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 16px; padding: 20px 22px 22px; }
+.evento-fecha { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 66px; border: 1px solid rgba(255, 217, 138, 0.5); background: rgba(255, 217, 138, 0.06); }
+.evento-fecha b { font-family: var(--head-font); font-size: 28px; line-height: 1; color: var(--gold); }
+.evento-fecha span { font-family: var(--mono); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
+.evento-info h3 { margin: 8px 0 6px; font-family: var(--head-font); font-size: 21px; letter-spacing: 0.5px; color: #eef8f3; text-transform: uppercase; }
+.evento-cuenta { display: inline-flex; align-items: center; gap: 6px; }
+.evento-cuando { margin: 0 0 10px; font-size: 11px; letter-spacing: 1px; color: var(--muted); text-transform: none; }
+.evento-desc { margin: 0; line-height: 1.6; color: #c9ddd4; font-size: 15px; overflow-wrap: anywhere; }
+.evento-desc a { color: var(--green); }
+.evento-desc.corta { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.evento-pie { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 14px; }
+.evento-pie .mono { color: var(--muted); font-size: 11px; }
+.evento.vivo { border-color: var(--line-strong); box-shadow: 0 0 24px rgba(0, 255, 153, 0.15); }
+.evento.pasado { opacity: 0.7; }
+.evento.pasado .evento-fecha { border-color: var(--line); background: none; }
+.evento.pasado .evento-fecha b, .evento.pasado .evento-fecha span { color: var(--muted); }
+.evento-vacio { padding: 30px; grid-column: 1 / -1; }
+.evento-vacio h3 { margin: 0 0 8px; font-family: var(--head-font); text-transform: uppercase; }
+.evento-vacio p { margin: 0 0 16px; color: #c9ddd4; }
+.ver-todo { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; }
+@media (max-width: 700px) {
+    .eventos-lista { grid-template-columns: 1fr; }
+    .evento-cuerpo { grid-template-columns: 52px minmax(0, 1fr); padding: 16px; }
+}
