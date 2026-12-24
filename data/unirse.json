@@ -1,0 +1,92 @@
+{
+    "intro": "De cero a jugando en unos minutos. Sigue estos pasos y si te atascas, pregunta en el Discord: siempre hay alguien para echarte una mano.",
+    "buscar": "ARKA PROHIBIDA",
+    "datos": [
+        "ARK: Survival Ascended",
+        "PvE",
+        "Rates x4",
+        "Sin wipe",
+        "Crossplay: PC, Xbox y PlayStation"
+    ],
+    "pasos": [
+        {
+            "titulo": "Entra al Discord",
+            "texto": [
+                "Allí están los anuncios, los eventos, el soporte del staff y el registro de tribus. Es lo primero que necesitas."
+            ],
+            "botones": [
+                { "texto": "Unirse al Discord", "discord": true }
+            ]
+        },
+        {
+            "titulo": "Busca el servidor en ARK",
+            "texto": [
+                "En el menú principal pulsa <b>Unirse a partida</b>, elige los servidores <b>No oficiales</b> y escribe en el buscador:"
+            ],
+            "copiar": true,
+            "nota": "Da igual si juegas en PC, Xbox o PlayStation: todos los mapas tienen crossplay."
+        },
+        {
+            "titulo": "Elige tu mapa y entra",
+            "texto": [
+                "Abajo tienes la lista de mapas en directo. Los mods se descargan solos la primera vez que entras: no hace falta instalar nada, solo esperar un poco.",
+                "Los mapas <b>VIP</b> llevan contraseña: la encuentras en <a href=\"cuenta.html\">Mi cuenta</a> si tu plan VIP incluye ese mapa."
+            ],
+            "botones": [
+                { "texto": "Ver los mapas", "href": "#servidores" }
+            ]
+        },
+        {
+            "titulo": "Registra tu tribu",
+            "texto": [
+                "Crea tu tribu en el juego (máximo 6 jugadores) y escribe un mensaje en el canal <b>#registro</b> de tu mapa en Discord. El registro es obligatorio."
+            ],
+            "botones": [
+                { "texto": "Leer las normas", "href": "normas.html", "ghost": true }
+            ]
+        },
+        {
+            "titulo": "Vincula tu cuenta",
+            "texto": [
+                "En el Discord busca el panel <b>Vincula tu cuenta de ARK</b> y pulsa <b>Vincular</b>. El bot te da un código: escríbelo en el chat de cualquier mapa como <code>!link CÓDIGO</code> antes de 10 minutos.",
+                "Así recibes el rol de verificado y puedes usar Mi cuenta, Kick Me (si tu personaje se queda bugueado), Mi nevera y el resto de botones."
+            ]
+        },
+        {
+            "titulo": "¡A jugar!",
+            "texto": [
+                "Ganas <b>150 puntos por cada hora jugada</b>. Con ellos puedes conseguir dinos del catálogo. Y no te pierdas los eventos y sorteos que anunciamos en Discord."
+            ],
+            "botones": [
+                { "texto": "Catálogo de dinos", "href": "dinos.html" },
+                { "texto": "Guía de tameo", "href": "guia.html", "ghost": true }
+            ]
+        }
+    ],
+    "preguntas": [
+        {
+            "q": "No me sale el servidor en la lista",
+            "a": "Comprueba que estás en los servidores <b>No oficiales</b> y que has escrito bien el nombre. Si buscas un mapa VIP, activa también mostrar servidores con contraseña. Si un mapa sale como desconectado en la lista de esta página, se está reiniciando: prueba en unos minutos."
+        },
+        {
+            "q": "Se queda cargando al entrar",
+            "a": "La primera vez tarda más porque se descargan los mods. Si se atasca mucho rato, cierra el juego, ábrelo de nuevo y vuelve a entrar."
+        },
+        {
+            "q": "¿Puedo jugar en consola?",
+            "a": "Sí. Todos los mapas tienen crossplay entre PC, Xbox y PlayStation, y los mods también funcionan en consola."
+        },
+        {
+            "q": "¿Se borran los mapas (wipe)?",
+            "a": "No. Los mapas no tienen wipe: lo que construyes y tameas se queda."
+        },
+        {
+            "q": "Mi personaje se ha quedado conectado o bugueado",
+            "a": "Usa el botón <b>Kick Me</b> del panel de vincular en Discord: te saca del mapa. Necesitas tener la cuenta vinculada (paso 5)."
+        },
+        {
+            "q": "¿Cómo consigo los mapas VIP?",
+            "a": "Con un plan VIP. Mira los planes en <a href=\"donaciones.html\">Donaciones</a>; después verás las contraseñas en <a href=\"cuenta.html\">Mi cuenta</a>."
+        }
+    ]
+}

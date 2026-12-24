@@ -1,0 +1,48 @@
+/* Cómo unirse (unirse.html) */
+.unirse-datos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.unirse-datos .pill { font-size: 11px; padding: 6px 10px; }
+
+.pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.paso { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 22px; align-items: start; }
+.paso-num {
+    font-family: var(--head-font); font-size: 46px; font-weight: 700; line-height: 1;
+    color: var(--gold); text-shadow: 0 0 18px rgba(255, 217, 138, 0.35);
+}
+.paso h2 { margin-bottom: 8px; }
+.paso p { margin: 0 0 10px; line-height: 1.6; color: #c9ddd4; }
+.paso p:last-child { margin-bottom: 0; }
+.paso a:not(.btn) { color: var(--green); }
+.paso code, .pregunta code { font-family: var(--mono); color: var(--gold); background: rgba(255, 217, 138, 0.08); padding: 1px 6px; }
+.paso-nota { font-size: 14px; color: var(--muted) !important; }
+.paso-botones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.paso-img { display: block; max-width: 100%; margin-top: 12px; border: 1px solid var(--line); }
+
+.copiar-fila { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 4px 0 12px; }
+.copiar-fila .buscar { font-size: 20px; letter-spacing: 2px; padding: 8px 14px; border: 1px solid rgba(255, 217, 138, 0.45); }
+.btn svg[aria-hidden] { width: 16px; height: 16px; }
+.btn.copiado { color: #04140d; background: var(--green); }
+
+.servidores { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 10px; }
+.servidor { display: flex; align-items: center; gap: 14px; margin: 0; padding: 14px 18px; }
+.servidor.off { opacity: 0.6; }
+.servidor.off .dot { background: var(--red); box-shadow: none; }
+.servidor-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.servidor-info code { font-family: var(--mono); font-size: 13px; color: #eef8f3; word-break: break-all; }
+.servidor-info small { font-size: 10px; color: var(--muted); }
+.servidor-info .vip { color: var(--gold); font-weight: 500; }
+
+.preguntas { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 10px; align-items: start; }
+.pregunta { margin: 0; padding: 16px 20px; }
+.pregunta summary { cursor: pointer; font-family: var(--head-font); font-size: 17px; letter-spacing: 0.5px; color: #eef8f3; }
+.pregunta[open] summary { color: var(--gold); margin-bottom: 8px; }
+.pregunta p { margin: 0; line-height: 1.6; color: #c9ddd4; }
+.pregunta a { color: var(--green); }
+
+@media (max-width: 700px) {
+    .paso { grid-template-columns: 1fr; gap: 6px; }
+    .paso-num { font-size: 34px; }
+    .servidores, .preguntas { grid-template-columns: 1fr; }
+    .servidor { flex-wrap: wrap; }
+    .copiar-fila .buscar { font-size: 16px; }
+}
+#servidores { scroll-margin-top: 100px; }
