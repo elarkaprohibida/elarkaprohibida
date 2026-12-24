@@ -26,3 +26,38 @@
     .eventos-lista { grid-template-columns: 1fr; }
     .evento-cuerpo { grid-template-columns: 52px minmax(0, 1fr); padding: 16px; }
 }
+
+/* Month calendar in the homepage hero */
+.hero-cal { width: 330px; margin: 0; padding: 18px 18px 14px; justify-self: center; text-shadow: none; background: rgba(3, 12, 9, 0.78); }
+.cal-cabecera { display: grid; grid-template-columns: 28px 1fr 28px; grid-template-rows: auto auto; align-items: center; text-align: center; margin-bottom: 10px; }
+.cal-cabecera .mono { grid-column: 2; font-size: 10px; }
+.cal-cabecera b { grid-column: 2; font-family: var(--head-font); font-size: 20px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); }
+.cal-flecha { grid-row: 1 / span 2; width: 28px; height: 28px; font-size: 20px; line-height: 1; color: var(--green); background: none; border: 1px solid var(--line); cursor: pointer; }
+.cal-flecha[data-mes="1"] { grid-column: 3; }
+.cal-flecha:hover { border-color: var(--line-strong); background: rgba(0, 255, 153, 0.08); }
+.cal-semana, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.cal-semana span { text-align: center; font-family: var(--mono); font-size: 10px; color: var(--muted); padding-bottom: 4px; }
+.cal-dia { position: relative; height: 38px; padding: 4px 0 0; display: flex; flex-direction: column; align-items: center; gap: 3px; font: inherit; font-size: 13px; color: #cfe3da; background: rgba(0, 255, 153, 0.03); border: 1px solid rgba(0, 255, 153, 0.07); cursor: default; }
+.cal-dia.vacio { background: none; border-color: transparent; }
+.cal-dia.pasado { color: #5f7f72; }
+.cal-dia.con { cursor: pointer; background: rgba(0, 255, 153, 0.07); border-color: var(--line); }
+.cal-dia.con:hover, .cal-dia.elegido { border-color: var(--gold); background: rgba(255, 217, 138, 0.1); }
+.cal-dia.hoy { color: #04140d; font-weight: 700; background: var(--green); border-color: var(--green); box-shadow: 0 0 12px rgba(0, 255, 153, 0.5); }
+.cal-puntos { display: flex; gap: 3px; }
+.cal-puntos i, .cal-detalle i, .cal-leyenda i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; box-shadow: 0 0 6px currentColor; }
+.cal-dia.hoy .cal-puntos i { outline: 1px solid #04140d; }
+.cal-dia.pasado .cal-puntos i { opacity: 0.5; }
+.cal-detalle { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.cal-detalle a { display: grid; grid-template-columns: 8px 1fr auto; gap: 8px; align-items: center; color: var(--text); font-size: 13px; text-decoration: none; padding: 3px 4px; }
+.cal-detalle a:hover { background: rgba(0, 255, 153, 0.08); }
+.cal-detalle small { font-family: var(--mono); font-size: 10px; color: var(--muted); }
+.cal-leyenda { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 10px; font-size: 11px; color: var(--muted); }
+.cal-leyenda span { display: inline-flex; align-items: center; gap: 5px; }
+.cal-nada { font-style: italic; }
+.cal-todo { display: block; margin-top: 10px; font-size: 10px; text-align: right; text-decoration: none; }
+.evento.resaltado { border-color: var(--gold); box-shadow: 0 0 28px rgba(255, 217, 138, 0.35); }
+
+/* three columns when there is room; between 1101 and 1349 px the logo makes way */
+@media (min-width: 1350px) { .hero.con-cal { grid-template-columns: minmax(0, 1fr) auto auto; } }
+@media (min-width: 1101px) and (max-width: 1349px) { .hero.con-cal { grid-template-columns: minmax(0, 1fr) auto; } .hero.con-cal .hud { display: none; } }
+@media (max-width: 1100px) { .hero-cal { width: 100%; max-width: 380px; } }

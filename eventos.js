@@ -6,7 +6,8 @@
     const tiraPortada = $('proximosEventos');
     const paginaProximos = $('eventosProximos');
     const paginaPasados = $('eventosPasados');
-    if (!tiraPortada && !paginaProximos) return;
+    const calendario = $('heroCalendario');
+    if (!tiraPortada && !paginaProximos && !calendario) return;
 
     const TZ = 'Europe/Madrid';
     const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -58,7 +59,7 @@
         const ini = new Date(e.inicio);
         const c = pasado ? null : cuenta(e);
         return `
-            <article class="panel ticks evento${pasado ? ' pasado' : ''}${c?.vivo ? ' vivo' : ''}${e.imagen ? '' : ' sin-imagen'}">
+            <article id="evento-${esc(e.id)}" class="panel ticks evento${pasado ? ' pasado' : ''}${c?.vivo ? ' vivo' : ''}${e.imagen ? '' : ' sin-imagen'}">
                 ${e.imagen ? `<img class="evento-img" src="${esc(e.imagen)}" alt="" loading="lazy">` : ''}
                 <div class="evento-cuerpo">
                     <div class="evento-fecha"><b>${parte(ini, { day: 'numeric' })}</b><span>${parte(ini, { month: 'short' }).replace('.', '')}</span></div>
@@ -108,12 +109,112 @@
         };
     }
 
+
+    // ---------- kinds of event (from words in the Discord event's name) ----------
+    const TIPOS = [
+        { clave: 'busqueda', nombre: 'Búsqueda', color: '#ffd98a', re: /caja|botin|loot|busca|busqueda|tesoro|huevo|scavenger/ },
+        { clave: 'tameo', nombre: 'Tameo', color: '#00ff99', re: /tame|taming|tameo|domar|doma/ },
+        { clave: 'carrera', nombre: 'Carreras', color: '#ff8a3d', re: /carrera|racing|race/ },
+        { clave: 'sorteo', nombre: 'Sorteos', color: '#c58bff', re: /sorteo|loteria|bingo|rifa|giveaway/ },
+        { clave: 'jefe', nombre: 'Jefes', color: '#ff5a6e', re: /jefe|boss|raid|cueva|guardian/ },
+        { clave: 'concurso', nombre: 'Concursos', color: '#4fc3f7', re: /concurso|construc|build|base|foto|disfraz/ },
+        { clave: 'puntos', nombre: 'Doble puntos', color: '#ffe14d', re: /doble|x2|puntos/ },
+        { clave: 'mapas', nombre: 'Mapas', color: '#8db5a4', re: /^cambio de mapas/ }
+    ];
+    const OTRO = { clave: 'otro', nombre: 'Otros', color: '#e4f3ec' };
+    const sinAcentos = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const tipoDe = e => TIPOS.find(t => t.re.test(sinAcentos(e.nombre))) || OTRO;
+
+    // Madrid calendar day of a moment, as 'YYYY-MM-DD'.
+    const diaDe = d => parte(new Date(d), { year: 'numeric', month: '2-digit', day: '2-digit' }).split('/').reverse().join('-');
+
+    let calMes = null;          // { y, m } shown
+    let calEventos = [];
+    let calElegido = null;      // 'YYYY-MM-DD'
+
+    function porDia() {
+        const mapa = new Map();
+        for (const e of calEventos) {
+            const ini = new Date(e.inicio);
+            const fin = e.fin ? new Date(e.fin) : ini;
+            // An event that spans days gets a dot on each (up to two weeks).
+            for (let t = ini.getTime(), n = 0; n < 14; n++, t += 86400000) {
+                const k = diaDe(t);
+                if (!mapa.has(k)) mapa.set(k, []);
+                if (!mapa.get(k).includes(e)) mapa.get(k).push(e);
+                if (k >= diaDe(fin)) break;
+            }
+        }
+        return mapa;
+    }
+
+    function pintarCalendario() {
+        if (!calendario) return;
+        const hoyK = diaDe(Date.now());
+        if (!calMes) { const [y, m] = hoyK.split('-').map(Number); calMes = { y, m }; }
+        const { y, m } = calMes;
+        const dias = porDia();
+        const primero = new Date(Date.UTC(y, m - 1, 1));
+        const enMes = new Date(Date.UTC(y, m, 0)).getUTCDate();
+        const hueco = (primero.getUTCDay() + 6) % 7;   // Monday first
+        const celdas = [];
+        for (let i = 0; i < hueco; i++) celdas.push('<span class="cal-dia vacio"></span>');
+        const tiposMes = new Set();
+        for (let d = 1; d <= enMes; d++) {
+            const k = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+            const evs = dias.get(k) || [];
+            evs.forEach(e => tiposMes.add(tipoDe(e)));
+            const puntos = evs.slice(0, 3).map(e => `<i style="background:${tipoDe(e).color}"></i>`).join('');
+            celdas.push(`<button type="button" class="cal-dia${k === hoyK ? ' hoy' : ''}${k < hoyK ? ' pasado' : ''}${evs.length ? ' con' : ''}${k === calElegido ? ' elegido' : ''}" data-dia="${k}"${evs.length ? '' : ' tabindex="-1"'} aria-label="${d}${evs.length ? `: ${evs.length} evento${evs.length > 1 ? 's' : ''}` : ''}"><span>${d}</span><span class="cal-puntos">${puntos}</span></button>`);
+        }
+        const nombreMes = MESES[m - 1];
+        const elegidos = calElegido && dias.get(calElegido);
+        calendario.innerHTML = `
+            <div class="cal-cabecera">
+                <button type="button" class="cal-flecha" data-mes="-1" aria-label="Mes anterior">‹</button>
+                <span class="mono">// Calendario</span>
+                <b>${nombreMes} ${y}</b>
+                <button type="button" class="cal-flecha" data-mes="1" aria-label="Mes siguiente">›</button>
+            </div>
+            <div class="cal-semana">${['L', 'M', 'X', 'J', 'V', 'S', 'D'].map(x => `<span>${x}</span>`).join('')}</div>
+            <div class="cal-grid">${celdas.join('')}</div>
+            ${elegidos ? `<div class="cal-detalle">${elegidos.map(e => `
+                <a href="eventos.html#evento-${esc(e.id)}"><i style="background:${tipoDe(e).color}"></i><span>${esc(e.nombre)}</span><small>${e.soloFecha ? 'Todo el día' : hora(new Date(e.inicio))}</small></a>`).join('')}</div>` : ''}
+            <div class="cal-leyenda">${tiposMes.size
+                ? [...tiposMes].map(t => `<span><i style="background:${t.color}"></i>${t.nombre}</span>`).join('')
+                : '<span class="cal-nada">Sin eventos este mes</span>'}</div>
+            <a class="cal-todo mono" href="eventos.html">Ver todos los eventos →</a>`;
+    }
+
+    if (calendario) {
+        calendario.addEventListener('click', e => {
+            const flecha = e.target.closest('[data-mes]');
+            if (flecha) {
+                let { y, m } = calMes;
+                m += Number(flecha.dataset.mes);
+                if (m < 1) { m = 12; y--; } else if (m > 12) { m = 1; y++; }
+                calMes = { y, m };
+                calElegido = null;
+                return pintarCalendario();
+            }
+            const dia = e.target.closest('.cal-dia.con');
+            if (dia) {
+                calElegido = calElegido === dia.dataset.dia ? null : dia.dataset.dia;
+                pintarCalendario();
+            }
+        });
+    }
+    pintarCalendario();
+
     let todos = [];
     function pintar(ev, home) {
         const rot = cambioDeMapas(home);
         todos = [...(ev?.proximos || [])];
         if (rot) todos.push(rot);
         todos.sort((a, b) => (cuenta(b).vivo ? 1 : 0) - (cuenta(a).vivo ? 1 : 0) || new Date(a.inicio) - new Date(b.inicio));
+
+        calEventos = [...todos, ...(ev?.pasados || [])];
+        pintarCalendario();
 
         if (tiraPortada) {
             const lista = $('proximosEventosLista');
@@ -133,6 +234,12 @@
             const pasados = ev?.pasados || [];
             $('eventosPasadosBloque').hidden = !pasados.length;
             paginaPasados.innerHTML = pasados.map(e => tarjeta(e, { pasado: true, corta: true })).join('');
+        }
+        // Coming from the homepage calendar (eventos.html#evento-…): the cards
+        // weren't there when the browser looked for the anchor.
+        if (paginaProximos && location.hash.startsWith('#evento-') && !pintar.saltado) {
+            const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+            if (el) { pintar.saltado = true; el.classList.add('resaltado'); el.scrollIntoView({ block: 'center' }); }
         }
     }
 
