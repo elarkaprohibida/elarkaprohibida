@@ -35,5 +35,64 @@
         "3. Abre un ticket en <b>#tickets-donaciones</b>",
         "4. Envía prueba de pago (captura o ID de transacción)",
         "5. El staff te dará tus puntos en el juego"
-    ]
+    ],
+    "vip": {
+        "titulo": "Ventajas de los mapas VIP",
+        "intro": "Los mapas VIP llevan contraseña y tienen más bonificaciones, más construcción y dinos que no están en los demás mapas.",
+        "bonos": [
+            {
+                "valor": "x2",
+                "texto": "Crianza"
+            },
+            {
+                "valor": "x2",
+                "texto": "Farmeo"
+            },
+            {
+                "valor": "x3",
+                "texto": "Farmeo de puntos"
+            }
+        ],
+        "bloques": [
+            {
+                "icono": "i-hammer",
+                "titulo": "Construye más",
+                "lista": [
+                    "Hasta <b>4.000 estructuras</b>",
+                    "Hasta <b>10 torretas Tek</b>",
+                    "<b>3 plataformas</b> oceánicas o aéreas",
+                    "<b>3</b> CS Vivarium",
+                    "<b>3</b> CS Propagator",
+                    "<b>3</b> CS Mutator",
+                    "<b>5</b> CS Gacha Gavener"
+                ]
+            },
+            {
+                "icono": "i-dino",
+                "titulo": "Dinos exclusivos",
+                "chips": [
+                    "Desolatitan",
+                    "Supercephalosornis",
+                    "Gigantophis",
+                    "Hydrovanta",
+                    "Nothosaurio",
+                    "Tylosaurio",
+                    "Livyatan",
+                    "Hatzegopteryx",
+                    "Sparky Dragons",
+                    "Apex Predator Evolution"
+                ]
+            },
+            {
+                "icono": "i-gem",
+                "titulo": "Mejor botín",
+                "lista": [
+                    "<b>Drops</b> mejorados",
+                    "<b>OSD</b> mejorados",
+                    "<b>Drops de cuevas</b> mejorados"
+                ]
+            }
+        ],
+        "boton": "Pedir VIP en Discord"
+    }
 }

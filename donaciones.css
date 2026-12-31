@@ -1,0 +1,27 @@
+/* VIP advantages on the donations page */
+.vip { margin: 34px 0; border-color: rgba(255, 217, 138, 0.45); text-align: center; scroll-margin-top: 96px; }
+.vip h2 { color: var(--gold); }
+.vip-intro { max-width: 640px; margin: 0 auto 22px; }
+.vip-bonos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+.vip-bonos div { padding: 16px 8px; border: 1px solid rgba(255, 217, 138, 0.35); background: rgba(255, 217, 138, 0.07); }
+.vip-bonos b { display: block; font-family: var(--head-font); font-size: 44px; line-height: 1; color: var(--gold); }
+.vip-bonos span { display: block; margin-top: 6px; font-size: 15px; }
+.vip-bloques { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 24px; text-align: left; }
+.vip-bloque { padding: 18px; border: 1px solid var(--line); background: rgba(0, 0, 0, 0.28); }
+.vip-bloque h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; color: #eef8f3; }
+.vip-bloque h3 svg { width: 24px; height: 24px; flex: none; color: var(--green); }
+.vip-bloque ul { margin: 0; padding: 0; list-style: none; }
+.vip-bloque li { padding: 5px 0 5px 18px; position: relative; color: #c9ddd4; }
+.vip-bloque li::before { content: ""; position: absolute; left: 0; top: 13px; width: 7px; height: 7px; background: var(--green); transform: rotate(45deg); }
+.vip-bloque li b { color: var(--gold); }
+.vip-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.vip-chips span { padding: 5px 10px; border: 1px solid var(--line-strong); background: rgba(0, 255, 153, 0.07); font-size: 14px; }
+
+@media (max-width: 860px) {
+    .vip-bloques { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+    .vip-bonos { gap: 8px; }
+    .vip-bonos b { font-size: 34px; }
+    .vip-bonos span { font-size: 13px; }
+}
