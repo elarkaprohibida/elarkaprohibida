@@ -184,6 +184,20 @@
                 "*Maga*", "Boromola", "KHAN"
             ],
             "discord": "1564296120023257179"
+        },
+        {
+            "title": "👾 La Reaper Prohibida",
+            "date": "2026-10-26",
+            "image": "images/eventos/evento-1798832064423.jpg",
+            "description": "Desafío de tameo de Reaper: contaban la Vida, el Daño y la Energía combinados. Se decidió por un solo punto: 128 contra 127.",
+            "winners": [
+                { "position": "gold", "player": "Megu17", "prize": "128 pts (Vida 47 + Daño 33 + Energía 48)" },
+                { "position": "silver", "player": "Sercu", "prize": "127 pts" }
+            ],
+            "participants": [
+                "Megu17", "Sercu"
+            ],
+            "discord": "1564303760220487741"
         }
     ]
 }
