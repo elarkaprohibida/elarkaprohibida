@@ -228,6 +228,21 @@
                 "Xx_Sky_Mask_xX", "Jou-_-", "Hater"
             ],
             "discord": "1566917890886868995"
+        },
+        {
+            "title": "🐘 El Deinotherio Prohibido",
+            "date": "2026-12-07",
+            "image": "images/eventos/evento-1798832074417.jpg",
+            "description": "Desafío de tameo de Deinotherio: contaban la Vida y el Daño combinados. El ganador se llevó una pareja de Deinotherios de nivel 450 a elegir y 8.000 puntos de donación, más 5.000 de bonus de tameo. El segundo puesto acabó en empate a 88 puntos, con 5.000 puntos de bonus para cada uno.",
+            "winners": [
+                { "position": "gold", "player": "Boromola", "prize": "93 pts (Vida 45 + Daño 48)" },
+                { "position": "silver", "player": "*Maga*", "prize": "88 pts (Vida 44 + Daño 44)" },
+                { "position": "silver", "player": "Shiiluu", "prize": "88 pts (Vida 41 + Daño 47)" }
+            ],
+            "participants": [
+                "Boromola", "*Maga*", "Shiiluu"
+            ],
+            "discord": "1579598199008526467"
         }
     ]
 }
