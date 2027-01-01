@@ -224,7 +224,8 @@
         marca?.remove();
         imagen?.remove();
         actual = m; marcadores = {}; marca = elegido = null; capas.textContent = '';
-        document.title = `Mapa de ${m.nombre} - ARKA PROHIBIDA`;
+        // opened without choosing a map: keep the page's own title, which is the one for search engines
+        if (!params || params.get('m')) document.title = `Mapa de ${m.nombre}: cuevas y recursos | El Arka Prohibida`;
         $('mapaNombre').textContent = m.nombre;
         $('mapaNota').textContent = m.nota || '';
         imagen = L.imageOverlay(m.imagen, limites, { alt: 'Mapa de ' + m.nombre }).addTo(mapa);
