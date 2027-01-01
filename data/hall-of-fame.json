@@ -94,7 +94,8 @@
             ],
             "participants": [
                 "Sercu", "Megu17", "PABLOKO", "Winiko26", "Topo-eguna", "cacharro94", "IvaN_KhaN",
-                "Jesúses", "Boromola", "Rafael /C", "MORE", "☠️dmx☠️", "♡ Kyrtash ♡", "The king1989", "Victor"
+                "Jesúses", "Boromola", "Rafael /C", "MORE", "☠️dmx☠️", "♡ Kyrtash ♡", "The king1989",
+                "Victor"
             ]
         },
         {
@@ -121,8 +122,8 @@
                 { "position": "bronze", "player": "cacharro94", "prize": "83 pts (Energía 43 + Peso 40)" }
             ],
             "participants": [
-                "Winiko26", "*Maga*", "cacharro94", "♡ Kyrtash ♡", "Arastur", "hugo_cr",
-                "Lobo", "BEEF ( NOMADA )", "MORE", "Boromola"
+                "Winiko26", "*Maga*", "cacharro94", "♡ Kyrtash ♡", "Arastur", "hugo_cr", "Lobo",
+                "BEEF ( NOMADA )", "MORE", "Boromola"
             ]
         },
         {
@@ -136,8 +137,8 @@
                 { "position": "bronze", "player": "KHAN", "prize": "Rhyniognatha a elegir entre 3 de nivel 300 + 6.000 puntos" }
             ],
             "participants": [
-                "*Maga*", "Mambru", "KHAN", "Winiko26", "Boromola", "Sercu",
-                "BEEF ( NOMADA )", "Rafael /C", "💀 ŞĆØŘPIØŇŞ 1837"
+                "*Maga*", "Mambru", "KHAN", "Winiko26", "Boromola", "Sercu", "BEEF ( NOMADA )",
+                "Rafael /C", "💀 ŞĆØŘPIØŇŞ 1837"
             ]
         },
         {
@@ -165,9 +166,24 @@
                 { "position": "gold", "player": "*Maga*", "prize": "82 pts (Energía 42 + Comida 40)" }
             ],
             "participants": [
-                "Megu17", "♡ Kyrtash ♡", "BEEF ( NOMADA )", "Victor", "*Maga*", "Proygame",
-                "Winiko26", "Antonio28", "Topo-eguna", "Boromola", "llimonero", "KHAN"
+                "Megu17", "♡ Kyrtash ♡", "BEEF ( NOMADA )", "Victor", "*Maga*", "Proygame", "Winiko26",
+                "Antonio28", "Topo-eguna", "Boromola", "llimonero", "KHAN"
             ]
+        },
+        {
+            "title": "🦖 El Ceratosaurio Prohibido",
+            "date": "2026-10-26",
+            "image": "images/eventos/evento-1798832060659.jpg",
+            "description": "Desafío de tameo de Ceratosaurio: contaban el Peso, la Comida y la Energía combinados. El segundo puesto acabó en empate a 122 puntos.",
+            "winners": [
+                { "position": "gold", "player": "*Maga*", "prize": "125 pts (Peso 58 + Comida 31 + Energía 36)" },
+                { "position": "silver", "player": "Boromola", "prize": "122 pts" },
+                { "position": "silver", "player": "KHAN", "prize": "122 pts" }
+            ],
+            "participants": [
+                "*Maga*", "Boromola", "KHAN"
+            ],
+            "discord": "1564296120023257179"
         }
     ]
 }
