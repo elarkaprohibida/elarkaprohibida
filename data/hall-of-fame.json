@@ -198,6 +198,21 @@
                 "Megu17", "Sercu"
             ],
             "discord": "1564303760220487741"
+        },
+        {
+            "title": "🦏 El Wooly Rhino Prohibido",
+            "date": "2026-11-01",
+            "image": "images/eventos/evento-1798832067692.jpg",
+            "description": "Desafío del Wooly Rhino, con podio completo en su primera parte.",
+            "winners": [
+                { "position": "gold", "player": "Cekke", "prize": "" },
+                { "position": "silver", "player": "*Maga*", "prize": "" },
+                { "position": "bronze", "player": "BEEF ( NOMADA )", "prize": "" }
+            ],
+            "participants": [
+                "Cekke", "*Maga*", "BEEF ( NOMADA )"
+            ],
+            "discord": "1566558577970384999"
         }
     ]
 }
