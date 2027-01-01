@@ -243,6 +243,19 @@
                 "Boromola", "*Maga*", "Shiiluu"
             ],
             "discord": "1579598199008526467"
+        },
+        {
+            "title": "🥚 La Crianza Prohibida",
+            "date": "2027-01-01",
+            "image": "images/eventos/evento-1798832077598.jpg",
+            "description": "Concurso de crianza con Compis tameados. La ganadora presentó un Compy de nivel 2088 con 255 mutaciones.",
+            "winners": [
+                { "position": "gold", "player": "♡ Kyrtash ♡", "prize": "Compy nivel 2088 (255 mutaciones)" }
+            ],
+            "participants": [
+                "♡ Kyrtash ♡"
+            ],
+            "discord": "1588604268796059648"
         }
     ]
 }
